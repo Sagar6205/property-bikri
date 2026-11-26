@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Property details | Property Bikri</title>
+<meta name="description" content="Verified land auction in Bihar. Papers checked by the Property Bikri team.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='10' width='28' height='22' rx='2' fill='none' stroke='%231F5A3D' stroke-width='3' stroke-dasharray='6 3'/%3E%3Cpath d='M20 4v20' stroke='%23163F2B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M20 5h10l-3 4 3 4H20z' fill='%23E8A317'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="pd">
+<a class="skip" href="#main" data-i18n="skip_main">Skip to content</a>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="var(--field-text)" stroke-width="3" stroke-dasharray="6 3"/>
+        <path d="M20 4v20" stroke="var(--brand-text)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 5h10l-3 4 3 4H20z" fill="#E8A317"/>
+      </svg>
+      <span><b>Property Bikri</b><small data-i18n="tagline">Online land auction, Bihar</small></span>
+    </a>
+    <ul class="links" id="links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="index.html#auctions" aria-current="page" data-i18n="nav_auctions">Auctions</a></li>
+      <li><a href="index.html#how" data-i18n="nav_how">How it works</a></li>
+      <li><a href="index.html#faq" data-i18n="nav_help">Help</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang" type="button" id="langBtn" lang="hi">हिंदी</button>
+      <button class="btn btn-green login" type="button" data-open="auth" data-i18n="login">Login / Register</button>
+      <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="links">
+        <span class="sr-only" data-i18n="menu">Menu</span>
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap crumbs">
+    <a href="index.html#auctions"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span data-i18n="back_all">All auctions</span></a>
+    <span aria-hidden="true">/</span>
+    <span id="crumbId"></span>
+  </div>
+
+  <section class="wrap nf" id="notFound" hidden>
+    <h1 data-i18n="nf_title">We could not find this auction</h1>
+    <p class="lede" data-i18n="nf_p">It may have ended, or the link may be wrong.</p>
+    <a class="btn btn-green" href="index.html#auctions" data-i18n="back_all">All auctions</a>
+  </section>
+
+  <div class="wrap pd-grid" id="page">
+    <!-- Photos -->
+    <section class="gallery" aria-label="Photos">
+      <!-- TODO: replace stock photos with the verification team's site-visit photos -->
+      <div class="g-track" id="gTrack" tabindex="0"></div>
+      <button class="g-btn g-prev" type="button" id="gPrev"><i class="ph-bold ph-caret-left" aria-hidden="true"></i><span class="sr-only" data-i18n="prev">Previous photo</span></button>
+      <button class="g-btn g-next" type="button" id="gNext"><i class="ph-bold ph-caret-right" aria-hidden="true"></i><span class="sr-only" data-i18n="next">Next photo</span></button>
+      <span class="g-count" id="gCount" aria-live="polite"></span>
+      <div class="g-thumbs" id="gThumbs"></div>
+      <p class="g-note" data-i18n="photo_note">Sample photo. Real site photos are added after our team visits.</p>
+    </section>
+
+    <!-- Title -->
+    <div class="pd-head" id="pdHead"></div>
+
+    <!-- Key facts + actions (right column on desktop, right under the title on phones) -->
+    <aside class="pd-side" aria-label="Auction summary">
+      <div class="pd-card" id="pdCard"></div>
+    </aside>
+
+    <!-- Section tabs -->
+    <nav class="pd-tabs" id="pdTabs" aria-label="Sections on this page">
+      <a href="#overview" data-i18n="tab_overview">Overview</a>
+      <a href="#papers" data-i18n="tab_papers">Papers</a>
+      <a href="#location" data-i18n="tab_location">Location</a>
+      <a href="#dates" data-i18n="tab_dates">Auction dates</a>
+      <a href="#bids" data-i18n="tab_bids" id="bidsTab" hidden>Bids</a>
+      <a href="#questions" data-i18n="tab_questions">Questions</a>
+    </nav>
+
+    <section class="pd-sec" id="overview">
+      <h2 data-i18n="details_title">Land details</h2>
+      <dl class="pd-dl" id="pdDetails"></dl>
+      <p class="pd-about" id="pdAbout"></p>
+    </section>
+
+    <section class="pd-sec" id="papers">
+      <h2 data-i18n="papers_title">Papers checked by our team</h2>
+      <ul class="papers" id="pdPapers"></ul>
+      <button type="button" class="btn btn-line papers-more" id="papersMore" aria-controls="pdPapers" aria-expanded="false"></button>
+      <p class="pd-note"><i class="ph-bold ph-lock-key" aria-hidden="true"></i><span data-i18n="papers_note">Copies of these papers are shared with registered bidders.</span></p>
+    </section>
+
+    <section class="pd-sec" id="location">
+      <h2 data-i18n="loc_title">Location</h2>
+      <div id="pmap" role="region" aria-label="Map"></div>
+      <div class="loc-row">
+        <p data-i18n="loc_note">The pin shows the approximate area. Our team shows the exact plot during the site visit.</p>
+        <a class="btn btn-line" id="dirBtn" target="_blank" rel="noopener"><i class="ph-bold ph-navigation-arrow" aria-hidden="true"></i><span data-i18n="directions">Get directions</span></a>
+      </div>
+    </section>
+
+    <section class="pd-sec" id="dates">
+      <h2 data-i18n="dates_title">Auction dates</h2>
+      <ol class="timeline" id="pdTimeline"></ol>
+    </section>
+
+    <section class="pd-sec" id="bids" hidden>
+      <h2 data-i18n="bids_title">Latest bids</h2>
+      <ul class="bids" id="pdBids"></ul>
+    </section>
+
+    <section class="pd-sec" id="questions">
+      <h2 data-i18n="q_title">Questions about this auction</h2>
+      <div class="faq">
+        <details><summary><span data-i18n="q1"></span><i class="ph-bold ph-plus" aria-hidden="true"></i></summary><p data-i18n="a1"></p></details>
+        <details><summary><span data-i18n="q3"></span><i class="ph-bold ph-plus" aria-hidden="true"></i></summary><p data-i18n="a3"></p></details>
+        <details><summary><span data-i18n="q4"></span><i class="ph-bold ph-plus" aria-hidden="true"></i></summary><p data-i18n="a4"></p></details>
+        <details><summary><span data-i18n="q5"></span><i class="ph-bold ph-plus" aria-hidden="true"></i></summary><p data-i18n="a5"></p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="block how" id="similarSec">
+    <div class="wrap">
+      <h2 data-i18n="similar_title">Similar auctions</h2>
+      <div class="similar" id="similar"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Phones: price and main action always in reach -->
+<div class="mbar" id="mbar"></div>
+
+<footer id="help">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2 data-i18n="help_title">Need help? Call us</h2>
+        <!-- placeholder: replace with the real helpline -->
+        <a class="phone" href="tel:+910000000000">+91 00000 00000</a>
+        <p data-i18n="help_hours">Monday to Saturday, 10 am to 6 pm. We serve Bihar only for now.</p>
+      </div>
+      <ul>
+        <li><a href="index.html#about" data-i18n="l_about">About us</a></li>
+        <li><a href="index.html#faq" data-i18n="l_faq">FAQ</a></li>
+        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_terms">Terms</a></li>
+        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_privacy">Privacy</a></li>
+        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_grievance">Complaints</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 Property Bikri</p>
+    <p class="credits"><span data-i18n="photos">Photos</span>: Suyash.dwivedi, Fj2304, Surajkumar9931, Ansh Mishra (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>); Shruti Singh, Joe, Abhijeet Gaikwad, Manoj V (<a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash</a>). Map data © OpenStreetMap contributors.</p>
+  </div>
+</footer>
+
+<!-- Login / register -->
+<dialog id="auth" aria-labelledby="aTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <div><h2 id="aTitle" data-i18n="a_title">Login or register</h2><p data-i18n="a_sub">Use your mobile number. No password needed.</p></div>
+      <button class="x" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label><span data-i18n="f_mobile">Mobile number</span>
+        <input id="aMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel-national"></label>
+      <label id="otpWrap" hidden><span data-i18n="f_otp">Enter the 4-digit OTP</span>
+        <input id="aOtp" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="one-time-code"></label>
+      <p class="note" id="otpNote" hidden data-i18n="otp_demo">Demo: any 4 digits will work.</p>
+      <button class="btn btn-green" type="submit" id="authBtn" data-i18n="send_otp">Send OTP</button>
+    </form>
+    <p class="done" id="authDone" hidden data-i18n="auth_done">You're logged in. You can now join auctions.</p>
+  </div>
+</dialog>
+
+<!-- Book a site visit -->
+<dialog id="visit" aria-labelledby="vTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <div><h2 id="vTitle" data-i18n="book_visit">Book a site visit</h2><p data-i18n="visit_sub">Choose a day. Our team will call you to confirm the time.</p></div>
+      <button class="x" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <form id="visitForm" novalidate>
+      <label><span data-i18n="f_name">Your name</span><input id="vName" required autocomplete="name"></label>
+      <label><span data-i18n="f_mobile">Mobile number</span>
+        <input id="vMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel-national"></label>
+      <label><span data-i18n="f_day">Preferred day</span><select id="vDay" required></select></label>
+      <button class="btn btn-green" type="submit" data-i18n="book_visit">Book a site visit</button>
+    </form>
+    <p class="done" id="visitDone" hidden></p>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="shared.js"></script>
+<script>
+const p = DATA.find(x => x.id === new URLSearchParams(location.search).get('id'));
+const BID_STEP = 25000; // shortcut: fixed bid increase; should come from each listing in the backend
+// shortcut: placeholder WhatsApp number; replace with the real business number.
+const WA = '910000000000';
+const GALLERY = {residential:['plot','house','farm'], commercial:['shop','plot','house'], agricultural:['farm','rice','pond'], industrial:['godown','plot','farm'], other:['pond','farm','rice']};
+const loc = () => lang === 'hi' ? 'hi-IN' : 'en-IN';
+const dayTime = ts => new Date(ts).toLocaleString(loc(), {weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'});
+const dayOnly = ts => new Date(ts).toLocaleDateString(loc(), {weekday:'short', day:'numeric', month:'short'});
+let joined = false;
+
+// Sample bid history for the live auction (anonymous bidder numbers).
+const BIDS = p?.live ? [7, 3, 11, 7, 5, 2].map((n, i) => ({n, amount: p.price - i * BID_STEP, ts: start - (i * 3 + 1) * 60000})) : [];
+
+function mainLabel(){
+  if (joined) return t('joined_short');
+  return t(loggedIn ? (p.live ? 'btn_bid' : 'd_join') : 'd_register');
+}
+function mainAction(){
+  if (!loggedIn) { openAuth(); return; }
+  // shortcut: joining is simulated; the backend registers the bidder and takes the EMD.
+  joined = true;
+  renderCard(); renderBar();
+  $('#joinDone').hidden = false;
+}
+
+function renderHead(){
+  $('#pdHead').innerHTML = `
+    <div class="pd-status">
+      ${p.live ? `<span class="tag tag-live">${esc(t('live'))}</span>` : `<span class="tag">${esc(t('status_upcoming'))}</span>`}
+      <span class="tag">${esc(t('t_' + p.type))}</span>
+    </div>
+    <h1>${esc(p.title[li()])}, ${esc(p.area[li()])}</h1>
+    <p class="pd-sub">
+      <span><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(p.place[li()])}</span>
+      <span><i class="ph-bold ph-hash" aria-hidden="true"></i>${p.id}</span>
+    </p>
+    <div class="pd-verified">
+      <i class="ph-bold ph-seal-check" aria-hidden="true"></i>
+      <div><b>${esc(t('verified_label'))}</b><span>${esc(t('papers_when', {date: visitDate(p)}))}</span></div>
+    </div>`;
+}
+
+function renderCard(){
+  const when = p.live
+    ? `<div class="pd-when live"><span class="tag tag-live">${esc(t('live'))}</span><span class="lbl">${esc(t('ends_in'))}</span><span data-at="${p.at}" data-live="1">${timeLeft(p.at - Date.now(), true)}</span></div>`
+    : `<div class="pd-when"><i class="ph-bold ph-clock" aria-hidden="true"></i><span class="lbl">${esc(t('starts_in'))}</span><span data-at="${p.at}">${timeLeft(p.at - Date.now(), false)}</span></div>`;
+  $('#pdCard').innerHTML = `
+    ${when}
+    <div class="pd-price"><small>${esc(t(p.live ? 'p_current' : 'p_start'))}</small><strong data-price>${money(p.price)}</strong></div>
+    <dl class="pd-facts">
+      <div><dt>${esc(t('d_emd'))}</dt><dd>${money(emdOf(p))}<small>${esc(t('d_emd_note'))}</small></dd></div>
+      <div><dt>${esc(t('d_date'))}</dt><dd>${esc(dayTime(p.at))}</dd></div>
+      <div><dt>${esc(t('bid_step'))}</dt><dd>${money(BID_STEP)}</dd></div>
+    </dl>
+    <div class="pd-actions">
+      <button type="button" class="btn btn-main ${p.live ? 'btn-red' : 'btn-green'}" id="mainBtn" ${joined ? 'disabled' : ''}>${esc(mainLabel())}</button>
+      ${p.live || !visitDays().length ? '' : `<button type="button" class="btn btn-soft" id="visitBtn"><i class="ph-bold ph-calendar-check" aria-hidden="true"></i>${esc(t('book_visit'))}</button>`}
+      <div class="pd-contact">
+        <a class="btn btn-line" href="tel:+910000000000"><i class="ph-bold ph-phone" aria-hidden="true"></i>${esc(t('call_us'))}</a>
+        <a class="btn btn-line" href="https://wa.me/${WA}?text=${encodeURIComponent(t('wa_text', {id: p.id}))}" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i>${esc(t('whatsapp'))}</a>
+      </div>
+    </div>
+    <p class="done" id="joinDone" ${joined ? '' : 'hidden'}>${esc(t('d_joined'))}</p>`;
+  $('#mainBtn').onclick = mainAction;
+  if ($('#visitBtn')) $('#visitBtn').onclick = openVisit;
+}
+
+function renderBar(){
+  $('#mbar').innerHTML = `
+    <div><small>${esc(t(p.live ? 'p_current' : 'p_start'))}</small><strong data-price>${money(p.price)}</strong></div>
+    <button type="button" class="btn ${p.live ? 'btn-red' : 'btn-green'}" id="barBtn" ${joined ? 'disabled' : ''}>${esc(mainLabel())}</button>`;
+  $('#barBtn').onclick = mainAction;
+}
+
+function renderDetails(){
+  const rows = [
+    [t('s_type'), t('t_' + p.type)], [t('f_area'), p.area[li()]], [t('f_district'), DISTRICTS[p.district][li()]],
+    [t('f_mauza'), p.place[li()].split(',')[0]], [t('f_thana'), p.thana], [t('f_khata'), p.khata],
+    [t('f_khesra'), p.khesra], [t('f_possession'), t('possession_val')]
+  ];
+  $('#pdDetails').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const title = p.title[li()];
+  $('#pdAbout').textContent = t('about_tpl', {title: lang === 'en' ? 'A ' + title.charAt(0).toLowerCase() + title.slice(1) : title, area: p.area[li()], place: p.place[li()], date: visitDate(p)});
+}
+
+function renderPapers(){
+  const icons = ['ph-scroll','ph-book-open-text','ph-swap','ph-certificate','ph-receipt','ph-scales','ph-ruler','ph-camera'];
+  $('#pdPapers').innerHTML = icons.map((ic, i) => `<li><i class="ph-bold ph-check" aria-hidden="true"></i>
+    <div><b>${esc(t(`d${i + 1}_h`))}</b><span>${esc(t(`d${i + 1}_p`))}</span><small>${esc(t('checked_on', {date: visitDate(p)}))}</small></div></li>`).join('');
+  $('#papersMore').textContent = t('show_all_checks', {n: icons.length});
+}
+
+function renderTimeline(){
+  const visitUntil = new Date(p.at - D * 1000); visitUntil.setHours(17, 0, 0, 0);
+  const emdBy = new Date(p.at - D * 1000); emdBy.setHours(18, 0, 0, 0);
+  const steps = [
+    {k:'tl_visit', d:t('tl_visit_d', {date: dayOnly(+visitUntil)}), icon:'ph-map-trifold', done: p.live},
+    {k:'tl_emd', d:t('tl_emd_d', {date: dayTime(+emdBy)}), icon:'ph-wallet', done: p.live},
+    {k:'tl_start', d: p.live ? t('live') : dayTime(p.at), icon:'ph-gavel', now: p.live},
+    {k:'tl_end', d: p.live ? dayTime(p.at) : dayTime(p.at + 2 * H * 1000), icon:'ph-flag-checkered'},
+    {k:'tl_confirm', d:t('tl_confirm_d'), icon:'ph-handshake'},
+    {k:'tl_registry', d:t('tl_registry_d'), icon:'ph-file-text'}
+  ];
+  $('#pdTimeline').innerHTML = steps.map(s => `<li class="${s.done ? 'tl-done' : s.now ? 'tl-now' : ''}">
+    <span class="tl-dot"><i class="ph-bold ${s.done ? 'ph-check' : s.icon}" aria-hidden="true"></i></span>
+    <div><b>${esc(t(s.k))}</b><span>${esc(s.d)}</span></div></li>`).join('');
+}
+
+function renderBids(){
+  $('#bids').hidden = $('#bidsTab').hidden = !p.live;
+  if (!p.live) return;
+  $('#pdBids').innerHTML = BIDS.slice(0, 6).map(b => `<li><span>${esc(t('bidder', {n: b.n}))}</span><b>${money(b.amount)}</b><span>${esc(agoText(b.ts))}</span></li>`).join('');
+}
+function agoText(ts){
+  const m = Math.floor((Date.now() - ts) / 60000);
+  return m < 1 ? t('ago_now') : m < 60 ? t('ago_min', {n: m}) : t('ago_hr', {n: Math.floor(m / 60)});
+}
+
+function renderSimilar(){
+  const list = DATA.filter(x => x.id !== p.id)
+    .sort((a, b) => (b.type === p.type) - (a.type === p.type) || (b.district === p.district) - (a.district === p.district) || a.at - b.at)
+    .slice(0, 3);
+  $('#similar').innerHTML = list.map(x => `<a class="sim" href="property.html?id=${x.id}">
+    <img src="${IMG[x.img]}" alt="" loading="lazy">
+    <div><b>${esc(x.title[li()])}, ${esc(x.area[li()])} <i class="ph-bold ph-seal-check v-seal" aria-hidden="true"></i></b><span>${x.id}, ${esc(x.place[li()])}</span>
+    <p>${money(x.price)}<em>${x.live ? esc(t('live')) : `<span data-at="${x.at}">${timeLeft(x.at - Date.now(), false)}</span>`}</em></p></div></a>`).join('');
+}
+
+// ---- Gallery
+function initGallery(){
+  const pics = [p.img, ...GALLERY[p.type].filter(k => k !== p.img)].slice(0, 3);
+  const track = $('#gTrack');
+  track.innerHTML = pics.map((k, i) => `<img src="${IMG[k]}" alt="${esc(t('photo_alt', {n: i + 1, title: p.title[li()]}))}" ${i ? 'loading="lazy"' : ''}>`).join('');
+  $('#gThumbs').innerHTML = pics.map((k, i) => `<button type="button" data-slide="${i}" aria-current="${i === 0}"><img src="${IMG[k]}" alt=""><span class="sr-only">${i + 1}</span></button>`).join('');
+  const slides = [...track.children];
+  let current = 0;
+  const show = i => { current = i; $('#gCount').textContent = `${i + 1} / ${slides.length}`; $('#gThumbs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', String(j === i))); };
+  const go = i => track.scrollTo({left: Math.max(0, Math.min(i, slides.length - 1)) * track.clientWidth, behavior: 'smooth'});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(slides.indexOf(e.target)); }), {root: track, threshold: 0.6});
+  slides.forEach(s => io.observe(s));
+  $('#gPrev').onclick = () => go(current - 1);
+  $('#gNext').onclick = () => go(current + 1);
+  $('#gThumbs').onclick = e => { const b = e.target.closest('[data-slide]'); if (b) go(+b.dataset.slide); };
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(current + 1); if (e.key === 'ArrowLeft') go(current - 1); });
+  show(0);
+}
+
+// ---- Map (single pin)
+function initMap(){
+  $('#dirBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+  if (!window.L) { $('#pmap').textContent = 'Map could not load. Check your internet connection.'; return; }
+  const m = L.map('pmap', {scrollWheelZoom: false}).setView([p.lat, p.lng], 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'}).addTo(m);
+  L.circle([p.lat, p.lng], {radius: 600, color: '#1F5A3D', weight: 2, fillColor: '#1F5A3D', fillOpacity: .12}).addTo(m);
+  L.marker([p.lat, p.lng], {icon: L.divIcon({className: '', html: `<span class="pin${p.live ? ' pin-live' : ''}">${p.id}</span>`, iconSize: null})}).addTo(m);
+}
+
+// ---- Tabs: highlight the section in view
+function initTabs(){
+  const links = [...$('#pdTabs').querySelectorAll('a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
+    links.find(a => a.getAttribute('aria-current') === 'true')?.scrollIntoView({block: 'nearest', inline: 'center'});
+  }), {rootMargin: '-140px 0px -60% 0px'});
+  document.querySelectorAll('.pd-sec').forEach(s => io.observe(s));
+}
+
+// ---- Site visit booking
+// Visit days: from tomorrow up to the day before the auction (max 5 options).
+function visitDays(){
+  const auctionDay = new Date(p.at).setHours(0, 0, 0, 0), days = [];
+  for (let d = 1; d <= 5; d++) {
+    const ts = new Date(start + d * D * 1000).setHours(10, 0, 0, 0);
+    if (ts < auctionDay) days.push(ts);
+  }
+  return days;
+}
+function openVisit(){
+  const f = $('#visitForm');
+  f.reset(); clearErrors(f); f.hidden = false; $('#visitDone').hidden = true;
+  const days = visitDays();
+  $('#vDay').innerHTML = `<option value="">${esc(t('s_choose'))}</option>` + days.map(ts => `<option value="${ts}">${esc(dayOnly(ts))}</option>`).join('');
+  $('#visit').showModal();
+}
+$('#visitForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#vName'), m = $('#vMobile'), d = $('#vDay');
+  if (!check(n, n.value.trim().length > 1, 'err_name') || !check(m, validMobile(m.value), 'err_mobile') || !check(d, !!d.value, 'err_select')) return;
+  // shortcut: nothing is sent; the backend should create a visit request for the verification team.
+  $('#visitForm').hidden = true;
+  $('#visitDone').textContent = t('visit_done', {name: n.value.trim(), mobile: m.value, day: dayOnly(+d.value)});
+  $('#visitDone').hidden = false;
+});
+
+$('#papersMore').onclick = () => { $('#pdPapers').classList.add('open'); $('#papersMore').hidden = true; $('#papersMore').setAttribute('aria-expanded', 'true'); };
+
+window.onLogin = () => { renderCard(); renderBar(); };
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  const lb = $('#langBtn');
+  lb.textContent = t('lang_btn'); lb.lang = lang === 'en' ? 'hi' : 'en';
+  document.querySelector('.login').textContent = t(loggedIn ? 'account' : 'login');
+  if (!p) { document.title = t('nf_title') + ' | Property Bikri'; return; }
+  document.title = `${p.title[li()]}, ${p.place[li()]} | Property Bikri`;
+  $('#crumbId').textContent = p.id;
+  renderHead(); renderCard(); renderBar(); renderDetails(); renderPapers(); renderTimeline(); renderBids(); renderSimilar();
+}
+
+setInterval(() => {
+  document.querySelectorAll('[data-at]').forEach(el => el.textContent = timeLeft(+el.dataset.at - Date.now(), !!el.dataset.live));
+}, 1000);
+
+// shortcut: simulated bids on the live auction; replace with a live feed (WebSocket or SSE) from the backend.
+if (p?.live) setInterval(() => {
+  if (p.at <= Date.now()) return;
+  p.price += BID_STEP;
+  BIDS.unshift({n: 2 + Math.floor(Math.random() * 12), amount: p.price, ts: Date.now()});
+  document.querySelectorAll('[data-price]').forEach(el => { el.textContent = money(p.price); el.classList.remove('bumped'); void el.offsetWidth; el.classList.add('bumped'); });
+  renderBids();
+}, 12000);
+
+if (p) {
+  initGallery(); initMap(); initTabs();
+} else {
+  $('#page').hidden = true; $('#similarSec').hidden = true; $('#mbar').hidden = true; $('.crumbs').hidden = true;
+  $('#notFound').hidden = false;
+}
+applyLang();
+</script>
+</body>
+</html>
