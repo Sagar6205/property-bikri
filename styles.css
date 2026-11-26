@@ -426,7 +426,16 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
 .gallery{position:relative}
 .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;background:var(--surface-2)}
 .g-track::-webkit-scrollbar{display:none}
-.g-track img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start}
+.g-slide{flex:0 0 100%;position:relative;margin:0;overflow:hidden;scroll-snap-align:start}
+.g-slide > img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 clamp(1.7rem,5vw,3.2rem)/1 var(--display);color:rgba(255,255,255,.42);text-shadow:0 1px 3px rgba(0,0,0,.3);transform:rotate(-16deg)}
+.geo{position:absolute;left:12px;bottom:12px;max-width:min(470px,calc(100% - 24px));display:flex;gap:10px;align-items:center;padding:8px 12px 8px 8px;border-radius:10px;background:rgba(12,30,20,.74);color:#fff;font-size:.8rem;line-height:1.35}
+.geo-map{--b:76px;--ox:clamp(calc(var(--b) - 256px),calc(var(--b) / 2 - var(--px) * 1px),0px);--oy:clamp(calc(var(--b) - 256px),calc(var(--b) / 2 - var(--py) * 1px),0px);position:relative;flex:none;width:var(--b);height:var(--b);overflow:hidden;border-radius:6px;background:#DDE5D9;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.geo-map img{position:absolute;width:256px;height:256px;max-width:none;left:var(--ox);top:var(--oy)}
+.geo-map b{position:absolute;left:calc(var(--ox) + var(--px) * 1px);top:calc(var(--oy) + var(--py) * 1px);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sindoor);box-shadow:0 0 0 2px #fff}
+.geo-txt{display:flex;flex-direction:column;min-width:0;font-variant-numeric:tabular-nums}
+.geo-txt b{font-size:.88rem}
+.geo-by{color:var(--haldi);font-weight:600}
 .g-btn{position:absolute;top:calc(50% - 30px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;font-size:1.15rem;cursor:pointer;box-shadow:0 4px 14px rgba(8,28,18,.25)}
 .g-prev{left:12px}
 .g-next{right:12px}
@@ -470,6 +479,19 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
 .papers span{display:block;font-size:.88rem;color:var(--muted);line-height:1.4}
 .papers small{display:block;font-size:.8rem;color:var(--field-text);font-weight:600;margin-top:2px}
 .papers-more{display:none}
+.docs-h{font-family:var(--display);font-size:1.2rem;margin:26px 0 2px}
+.docs-sub{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.doc-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.doc-list li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.doc-list li > i{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--field-soft);color:var(--field-text);font-size:1.2rem}
+.doc-list b{display:block;line-height:1.3}
+.doc-list span{display:block;font-size:.86rem;color:var(--muted);line-height:1.35}
+.doc-acts{display:flex;gap:8px}
+#docDlg{max-width:720px}
+.doc-view{max-height:64vh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.doc-view img{display:block;width:100%;height:auto;aspect-ratio:900/1273}
+.doc-foot{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:14px}
+.doc-foot .btn{flex:none}
 .pd-note{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);margin:12px 0 0}
 
 #pmap{height:300px;border-radius:12px;border:1px solid var(--line);z-index:0;background:var(--surface-2)}
@@ -548,6 +570,16 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
   .papers li{padding:10px 12px}
   .papers:not(.open) li:nth-child(n+5){display:none}
   .papers-more{display:flex;width:100%;margin-top:10px}
+  .geo{left:8px;bottom:8px;gap:8px;padding:6px 8px 6px 6px;font-size:.68rem;line-height:1.3}
+  .geo-map{--b:54px}
+  .geo-txt b{font-size:.74rem}
+  .wm{font-size:1.6rem}
+  .doc-list li{gap:10px;padding:10px}
+  .doc-acts [data-dl]{display:none}
+  .doc-acts .btn{padding:8px 12px}
+  .dlg:has(.doc-view){padding:16px}
+  .doc-view{max-height:60vh}
+  .doc-foot{flex-direction:column;align-items:stretch}
   .pd-card{box-shadow:none;padding:16px}
   .pd-price strong{font-size:1.8rem}
   .pd-card .pd-actions .btn-main{display:none}

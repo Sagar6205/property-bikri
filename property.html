@@ -98,7 +98,10 @@
       <h2 data-i18n="papers_title">Papers checked by our team</h2>
       <ul class="papers" id="pdPapers"></ul>
       <button type="button" class="btn btn-line papers-more" id="papersMore" aria-controls="pdPapers" aria-expanded="false"></button>
-      <p class="pd-note"><i class="ph-bold ph-lock-key" aria-hidden="true"></i><span data-i18n="papers_note">Copies of these papers are shared with registered bidders.</span></p>
+      <h3 class="docs-h" data-i18n="docs_h">Documents</h3>
+      <p class="docs-sub" data-i18n="docs_sub"></p>
+      <ul class="doc-list" id="pdDocs"></ul>
+      <p class="pd-note"><i class="ph-bold ph-lock-key" aria-hidden="true"></i><span data-i18n="papers_note"></span></p>
     </section>
 
     <section class="pd-sec" id="location">
@@ -198,6 +201,21 @@
       <button class="btn btn-green" type="submit" data-i18n="book_visit">Book a site visit</button>
     </form>
     <p class="done" id="visitDone" hidden></p>
+  </div>
+</dialog>
+
+<!-- Document preview -->
+<dialog id="docDlg" aria-labelledby="docTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <div><h2 id="docTitle"></h2><p id="docSub"></p></div>
+      <button class="x" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="doc-view"><img id="docImg" alt=""></div>
+    <div class="doc-foot">
+      <p class="note" data-i18n="doc_note"></p>
+      <button type="button" class="btn btn-green" id="docDl"></button>
+    </div>
   </div>
 </dialog>
 
@@ -336,7 +354,10 @@ function renderSimilar(){
 function initGallery(){
   const pics = [p.img, ...GALLERY[p.type].filter(k => k !== p.img)].slice(0, 3);
   const track = $('#gTrack');
-  track.innerHTML = pics.map((k, i) => `<img src="${IMG[k]}" alt="${esc(t('photo_alt', {n: i + 1, title: p.title[li()]}))}" ${i ? 'loading="lazy"' : ''}>`).join('');
+  track.innerHTML = pics.map((k, i) => `<figure class="g-slide">
+    <img src="${IMG[k]}" alt="${esc(t('photo_alt', {n: i + 1, title: p.title[li()]}))}" ${i ? 'loading="lazy"' : ''}>
+    <span class="wm" aria-hidden="true">Property Bikri</span>
+    <figcaption class="geo"></figcaption></figure>`).join('');
   $('#gThumbs').innerHTML = pics.map((k, i) => `<button type="button" data-slide="${i}" aria-current="${i === 0}"><img src="${IMG[k]}" alt=""><span class="sr-only">${i + 1}</span></button>`).join('');
   const slides = [...track.children];
   let current = 0;
@@ -349,6 +370,202 @@ function initGallery(){
   $('#gThumbs').onclick = e => { const b = e.target.closest('[data-slide]'); if (b) go(+b.dataset.slide); };
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(current + 1); if (e.key === 'ArrowLeft') go(current - 1); });
   show(0);
+}
+
+// ---- Geotag stamp on each photo (GPS map camera style)
+// shortcut: position and time are made up from the listing; real photos carry them in their EXIF data from the team's camera app.
+const shotPos = i => [p.lat + i * 0.00041, p.lng - i * 0.00037];
+const shotTime = i => { const d = new Date(start - p.visited * D * 1000); d.setHours(11, 8 + i * 7, 0, 0); return +d; };
+// OSM tile that contains a point, plus the point's pixel inside that 256px tile.
+function tileFor(lat, lng, z = 16){
+  const n = 2 ** z, r = lat * Math.PI / 180;
+  const xf = (lng + 180) / 360 * n, yf = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
+  return {z, x: Math.floor(xf), y: Math.floor(yf), px: (xf % 1) * 256, py: (yf % 1) * 256};
+}
+function renderGeo(){
+  document.querySelectorAll('.geo').forEach((cap, i) => {
+    const [lat, lng] = shotPos(i), tl = tileFor(lat, lng);
+    const when = new Date(shotTime(i)).toLocaleString(loc(), {weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
+    cap.innerHTML = `<span class="geo-map"><img src="https://tile.openstreetmap.org/${tl.z}/${tl.x}/${tl.y}.png" alt="" loading="lazy"><b></b></span>
+      <span class="geo-txt"><b>${esc(p.place[li()])}, ${esc(t('geo_state'))}</b>
+      <span>${esc(t('geo_ll', {lat: lat.toFixed(5), lng: lng.toFixed(5)}))}</span>
+      <span>${esc(when)}</span><span class="geo-by">${esc(t('geo_by'))}</span></span>`;
+    cap.firstElementChild.style.setProperty('--px', tl.px.toFixed(1));
+    cap.firstElementChild.style.setProperty('--py', tl.py.toFixed(1));
+  });
+}
+
+// ---- Documents: preview for everyone, download for registered bidders
+const DOCS = [
+  {k:'verification-report', icon:'ph-seal-check', h:'doc_report', p:'doc_report_p'},
+  {k:'khatiyan', icon:'ph-scroll', h:'d1_h', p:'d1_p'},
+  {k:'jamabandi', icon:'ph-book-open-text', h:'d2_h', p:'d2_p'},
+  {k:'lpc', icon:'ph-certificate', h:'d4_h', p:'d4_p'},
+  {k:'rent-receipt', icon:'ph-receipt', h:'d5_h', p:'d5_p'},
+  {k:'naksha', icon:'ph-map-trifold', h:'doc_map', p:'doc_map_p'}
+];
+let docIdx = 0;
+
+function renderDocs(){
+  const dlIcon = loggedIn ? 'ph-download-simple' : 'ph-lock-simple';
+  $('#pdDocs').innerHTML = DOCS.map((d, i) => `<li><i class="ph-bold ${d.icon}" aria-hidden="true"></i>
+    <div><b>${esc(t(d.h))}</b><span>${esc(t(d.p))}</span></div>
+    <div class="doc-acts">
+      <button type="button" class="btn btn-line" data-doc="${i}"><i class="ph-bold ph-eye" aria-hidden="true"></i>${esc(t('doc_view'))}<span class="sr-only">, ${esc(t(d.h))}</span></button>
+      <button type="button" class="btn btn-line" data-dl="${i}"><i class="ph-bold ${dlIcon}" aria-hidden="true"></i>${esc(t('doc_dl'))}<span class="sr-only">, ${esc(t(d.h))}</span></button>
+    </div></li>`).join('');
+}
+function setDocBtn(){
+  $('#docDl').innerHTML = `<i class="ph-bold ${loggedIn ? 'ph-download-simple' : 'ph-lock-simple'}" aria-hidden="true"></i>${esc(t(loggedIn ? 'doc_dl' : 'doc_dl_login'))}`;
+}
+async function previewDoc(i){
+  docIdx = i;
+  const d = DOCS[i], img = $('#docImg');
+  $('#docTitle').textContent = t(d.h);
+  $('#docSub').textContent = `${p.id}, ${p.place[li()]}`;
+  setDocBtn();
+  img.removeAttribute('src');
+  img.alt = t('doc_alt', {name: t(d.h)});
+  if (!$('#docDlg').open) $('#docDlg').showModal();
+  img.src = (await drawDoc(d, false)).toDataURL('image/png');
+}
+async function downloadDoc(i){
+  if (!loggedIn) { openAuth(); return; }
+  const c = await drawDoc(DOCS[i], true);
+  c.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${p.id}-${DOCS[i].k}.png`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, 'image/png');
+}
+$('#pdDocs').onclick = e => {
+  const b = e.target.closest('button');
+  if (b?.dataset.doc) previewDoc(+b.dataset.doc);
+  else if (b?.dataset.dl) downloadDoc(+b.dataset.dl);
+};
+$('#docDl').onclick = () => downloadDoc(docIdx);
+
+// Draws one A4-shaped page with the watermark burned in.
+// shortcut: watermark is drawn in the browser on a sample page; real copies must be watermarked on the server (PDF) so it can't be skipped.
+async function drawDoc(d, forDownload){
+  try { await Promise.all(['800 40px "Baloo 2"', '400 20px Mukta', '700 20px Mukta'].map(f => document.fonts.load(f))); } catch {}
+  const W = 900, PH = 1273, S = 2, M = 56;
+  const c = document.createElement('canvas'); c.width = W * S; c.height = PH * S;
+  const x = c.getContext('2d'); x.scale(S, S);
+  const ink = '#1B2A21', muted = '#5A6B60', green = '#1F5A3D', red = '#C8312B';
+  const font = (w, size, display) => x.font = `${w} ${size}px ${display ? '"Baloo 2"' : 'Mukta'}, sans-serif`;
+  const tick = (cx, cy, r) => {
+    x.fillStyle = green; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = 3; x.lineCap = x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(cx - r * .45, cy); x.lineTo(cx - r * .1, cy + r * .35); x.lineTo(cx + r * .45, cy - r * .3); x.stroke();
+  };
+  const checked = visitDate(p);
+
+  x.fillStyle = '#FFFDF6'; x.fillRect(0, 0, W, PH);
+  // Header band
+  x.fillStyle = green; x.fillRect(0, 0, W, 104);
+  x.fillStyle = '#E8A317'; x.fillRect(0, 104, W, 6);
+  x.fillStyle = '#fff'; font(800, 40, true); x.fillText('Property Bikri', M, 62);
+  font(500, 20); x.fillText(t('tagline'), M, 88);
+  x.textAlign = 'right'; font(700, 24); x.fillText(p.id, W - M, 58);
+  font(400, 18); x.fillText(t('doc_copy'), W - M, 86); x.textAlign = 'left';
+
+  // Title
+  x.fillStyle = ink; font(800, 38, true); x.fillText(t(d.h), M, 172, W - 2 * M - 160);
+  x.fillStyle = muted; font(400, 22); x.fillText(t(d.p), M, 204, W - 2 * M - 160);
+
+  // Property record table
+  const rows = [[t('f_district'), DISTRICTS[p.district][li()]], [t('f_thana'), p.thana], [t('f_mauza'), p.place[li()].split(',')[0]],
+    [t('f_khata'), p.khata], [t('f_khesra'), p.khesra], [t('f_area'), p.area[li()]], [t('doc_seller'), t('doc_seller_val')]];
+  const top = 236, rh = 46, tw = W - 2 * M;
+  rows.forEach(([k, v], i) => {
+    const ry = top + i * rh;
+    if (i % 2 === 0) { x.fillStyle = '#F0F4EE'; x.fillRect(M, ry, tw, rh); }
+    x.fillStyle = muted; font(500, 20); x.fillText(k, M + 16, ry + 30, 230);
+    x.fillStyle = ink; font(700, 22); x.fillText(String(v), M + 276, ry + 30, tw - 290);
+  });
+  x.strokeStyle = '#D9DED5'; x.lineWidth = 1.5; x.strokeRect(M, top, tw, rh * rows.length);
+  x.beginPath(); x.moveTo(M + 260, top); x.lineTo(M + 260, top + rh * rows.length); x.stroke();
+
+  // Body
+  let y = top + rh * rows.length + 56;
+  if (d.k === 'verification-report') {
+    x.fillStyle = ink; font(800, 26, true); x.fillText(t('papers_title'), M, y);
+    y += 22;
+    for (let i = 1; i <= 8; i++) {
+      tick(M + 14, y + 22, 13);
+      x.fillStyle = ink; font(700, 22); x.fillText(t(`d${i}_h`), M + 42, y + 22, tw - 60);
+      x.fillStyle = muted; font(400, 19); x.fillText(t(`d${i}_p`), M + 42, y + 46, tw - 60);
+      y += 60;
+    }
+  } else if (d.k === 'naksha') {
+    const bx = M, by = y - 20, bw = tw, bh = 440, road = 56, cw = bw / 3, ch = (bh - road) / 2;
+    x.fillStyle = '#F4F1E4'; x.fillRect(bx, by, bw, bh);
+    x.fillStyle = '#D9D6CC'; x.fillRect(bx, by + bh - road, bw, road);
+    x.fillStyle = muted; font(700, 20); x.textAlign = 'center'; x.fillText(t('doc_road'), bx + bw / 2, by + bh - 20);
+    x.strokeStyle = '#9AA59C'; x.lineWidth = 1.5;
+    const nums = [p.khesra - 3, p.khesra - 2, p.khesra - 1, p.khesra + 1, null, p.khesra + 2];
+    nums.forEach((n, i) => {
+      const cx = bx + (i % 3) * cw, cy = by + Math.floor(i / 3) * ch;
+      x.strokeRect(cx, cy, cw, ch);
+      if (n) { x.fillStyle = muted; font(500, 20); x.fillText(String(n), cx + cw / 2, cy + ch / 2 + 7); }
+    });
+    // The plot on auction, slightly uneven like a real boundary
+    const pts = [[bx + cw + 10, by + ch + 12], [bx + 2 * cw - 6, by + ch + 4], [bx + 2 * cw - 12, by + 2 * ch - 6], [bx + cw + 4, by + 2 * ch - 6]];
+    x.beginPath(); pts.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.closePath();
+    x.fillStyle = 'rgba(232,163,23,.38)'; x.fill(); x.strokeStyle = green; x.lineWidth = 3.5; x.stroke();
+    x.fillStyle = ink; font(800, 24, true); x.fillText(t('doc_plot'), bx + 1.5 * cw, by + 1.5 * ch - 8);
+    font(600, 19); x.fillText(`${t('f_khesra')} ${p.khesra}, ${p.area[li()]}`, bx + 1.5 * cw, by + 1.5 * ch + 22, cw - 20);
+    // North arrow
+    const nx = bx + bw - 34, ny = by + 26;
+    x.fillStyle = ink; x.beginPath(); x.moveTo(nx, ny - 14); x.lineTo(nx + 10, ny + 14); x.lineTo(nx, ny + 7); x.lineTo(nx - 10, ny + 14); x.closePath(); x.fill();
+    font(700, 18); x.fillText(t('doc_north'), nx, ny + 38);
+    x.textAlign = 'left';
+    y = by + bh + 44;
+    x.fillStyle = muted; font(400, 20); x.fillText(t('doc_checked', {date: checked}), M, y, tw);
+  } else {
+    tick(M + 14, y - 8, 14);
+    x.fillStyle = ink; font(700, 24); x.fillText(`${t('doc_status')}: ${t('doc_ok')}`, M + 42, y, tw - 60);
+    x.fillStyle = muted; font(400, 20); x.fillText(t('doc_checked', {date: checked}), M + 42, y + 32, tw - 60);
+    // Place for the scanned original, ruled like a land register
+    const by = y + 64, bh = 400;
+    x.strokeStyle = '#B9C2B5'; x.lineWidth = 1;
+    for (let ly = by + 40; ly < by + bh; ly += 40) { x.beginPath(); x.moveTo(M + 20, ly); x.lineTo(W - M - 20, ly); x.stroke(); }
+    x.setLineDash([10, 8]); x.lineWidth = 2; x.strokeRect(M, by, tw, bh); x.setLineDash([]);
+    x.fillStyle = '#FFFDF6'; x.fillRect(W / 2 - 230, by + bh / 2 - 30, 460, 52);
+    x.fillStyle = muted; font(600, 22); x.textAlign = 'center'; x.fillText(t('doc_scan'), W / 2, by + bh / 2 + 4, 440); x.textAlign = 'left';
+  }
+
+  // Round "verified" stamp beside the title
+  x.save(); x.translate(W - M - 70, 176); x.rotate(-0.22);
+  x.strokeStyle = 'rgba(200,49,43,.85)'; x.fillStyle = 'rgba(200,49,43,.9)';
+  x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 64, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 1.5; x.beginPath(); x.arc(0, 0, 55, 0, Math.PI * 2); x.stroke();
+  x.textAlign = 'center'; font(700, 14); x.fillText('Property Bikri', 0, -20);
+  font(800, 24, true); x.fillText(t('stamp_mid'), 0, 10, 96);
+  font(600, 14); x.fillText(checked, 0, 32);
+  x.restore();
+
+  // Tiled watermark over everything, so it can't be cropped out
+  x.save(); x.globalAlpha = .08; x.fillStyle = green; font(800, 40, true);
+  x.translate(W / 2, PH / 2); x.rotate(-Math.PI / 6);
+  for (let wy = -PH, row = 0; wy < PH; wy += 140, row++)
+    for (let wx = -W * 1.2 + (row % 2) * 220; wx < W * 1.2; wx += 440) x.fillText(`Property Bikri  ${p.id}`, wx, wy);
+  x.restore();
+
+  // Footer: who and when, burned into the page
+  const now = new Date().toLocaleString(loc(), {day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
+  let mob = '';
+  try { mob = sessionStorage.getItem('pb-mob') || ''; } catch {}
+  const line = forDownload
+    ? t('doc_wm_dl', {id: p.id, date: now, who: mob ? t('doc_mob', {mob}) : t('doc_bidder')})
+    : t('doc_wm_view', {id: p.id, date: now});
+  x.fillStyle = '#F0F4EE'; x.fillRect(0, PH - 104, W, 104);
+  x.fillStyle = red; font(700, 19); x.fillText(t('doc_sample'), M, PH - 62, tw);
+  x.fillStyle = ink; font(500, 18); x.fillText(line, M, PH - 32, tw);
+  return c;
 }
 
 // ---- Map (single pin)
@@ -401,7 +618,7 @@ $('#visitForm').addEventListener('submit', e => {
 
 $('#papersMore').onclick = () => { $('#pdPapers').classList.add('open'); $('#papersMore').hidden = true; $('#papersMore').setAttribute('aria-expanded', 'true'); };
 
-window.onLogin = () => { renderCard(); renderBar(); };
+window.onLogin = () => { renderCard(); renderBar(); renderDocs(); setDocBtn(); };
 
 function applyLang(){
   document.documentElement.lang = lang;
@@ -412,7 +629,7 @@ function applyLang(){
   if (!p) { document.title = t('nf_title') + ' | Property Bikri'; return; }
   document.title = `${p.title[li()]}, ${p.place[li()]} | Property Bikri`;
   $('#crumbId').textContent = p.id;
-  renderHead(); renderCard(); renderBar(); renderDetails(); renderPapers(); renderTimeline(); renderBids(); renderSimilar();
+  renderHead(); renderCard(); renderBar(); renderDetails(); renderPapers(); renderTimeline(); renderBids(); renderSimilar(); renderGeo(); renderDocs();
 }
 
 setInterval(() => {

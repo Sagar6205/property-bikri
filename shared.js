@@ -40,7 +40,7 @@ const T = {
     act_bid:'New bid of {amt} on {id}, {place}', act_verified:'Papers checked for {id}, {place}', act_sold:'{id} in {place} sold for {amt}', act_listed:'New listing: {title} in {place}',
     news_purnia:'Auctions are now open in Purnia district.', news_dec:'December auction dates for Gaya and Nalanda are out.',
     ago_now:'just now', ago_min:'{n} min ago', ago_hr:'{n} hr ago', ago_day:'yesterday', lakh_s:'L', crore_s:'Cr',
-    photo_note:'Sample photo. Real site photos are added after our team visits.', photos:'Photos',
+    photo_note:'Sample photos. After the site visit, our team adds real photos with GPS location, date and time.', photos:'Photos',
     types_title:'Browse by property type', services_title:'For sellers and buyers',
     sell_h:'Selling land?', sell_p:'You talk to one team from listing to registry.',
     sell_l1:'Tell us about your land on a call or with a short form', sell_l2:'Our team visits the site and checks every paper', sell_l3:'You decide the starting price',
@@ -80,7 +80,7 @@ const T = {
     details_title:'Land details', f_possession:'Possession', possession_val:'Physical, with the seller',
     about_tpl:'{title} of {area} in {place}. Our team checked the papers and visited the site on {date}. You can also visit the site before the auction.',
     papers_title:'Papers checked by our team', papers_when:'Papers checked and site visited on {date}', show_all_checks:'Show all {n} checks', papers_verified:'Verified on {date} by the Property Bikri team', checked_on:'Checked {date}',
-    papers_note:'Copies of these papers are shared with registered bidders.',
+    papers_note:'Anyone can preview these papers. Register with your mobile number to download them.',
     loc_title:'Location', loc_note:'The pin shows the approximate area. Our team shows the exact plot during the site visit.', directions:'Get directions',
     dates_title:'Auction dates', tl_visit:'Site visit', tl_visit_d:'Until {date}', tl_emd:'Pay EMD', tl_emd_d:'By {date}',
     tl_start:'Auction starts', tl_end:'Auction ends', tl_confirm:'Seller confirms the highest bid', tl_confirm_d:'After the auction',
@@ -89,6 +89,15 @@ const T = {
     bid_step:'Bid increase', book_visit:'Book a site visit', call_us:'Call us', whatsapp:'WhatsApp',
     wa_text:'Hi, I want to know about auction {id}.', visit_sub:'Choose a day. Our team will call you to confirm the time.', f_day:'Preferred day',
     visit_done:'Thanks, {name}. Our team will call you on {mobile} to confirm your visit on {day}.',
+    geo_state:'Bihar', geo_ll:'Lat {lat}° N, Long {lng}° E', geo_by:'Photo by Property Bikri team',
+    docs_h:'Documents', docs_sub:'Open a copy of each paper. Every copy carries the Property Bikri watermark.',
+    doc_view:'Preview', doc_dl:'Download', doc_dl_login:'Register to download', doc_alt:'Copy of {name} with Property Bikri watermark',
+    doc_report:'Verification report', doc_report_p:'Summary of every check by our team', doc_map:'Land map (naksha)', doc_map_p:'Plot boundary measured by our amin',
+    doc_copy:'Document copy', doc_seller:'Seller', doc_seller_val:'Shown to registered bidders', doc_status:'Status', doc_ok:'In order',
+    doc_checked:'Checked by the Property Bikri team on {date}', doc_scan:'Scan of the original paper goes here', doc_plot:'This plot', doc_road:'Road', doc_north:'N',
+    doc_sample:'Sample document for this preview. Not a legal record.', doc_wm_view:'Preview copy for auction {id}, made on {date}',
+    doc_wm_dl:'Copy for auction {id}, downloaded on {date} by {who}', doc_mob:'mobile ending {mob}', doc_bidder:'a registered bidder',
+    doc_note:"The watermark shows who downloaded the copy and when. Please don't share it outside the auction.",
     nf_title:'We could not find this auction', nf_p:'It may have ended, or the link may be wrong.', joined_short:'Joined'
   },
   hi: {
@@ -131,7 +140,7 @@ const T = {
     act_bid:'{id}, {place} पर {amt} की नई बोली', act_verified:'{id}, {place} के कागज़ जाँचे गए', act_sold:'{place} की {id} {amt} में बिकी', act_listed:'नई लिस्टिंग: {place} में {title}',
     news_purnia:'पूर्णिया ज़िले में अब नीलामी शुरू।', news_dec:'गया और नालंदा की दिसंबर नीलामी की तारीखें जारी।',
     ago_now:'अभी', ago_min:'{n} मिनट पहले', ago_hr:'{n} घंटे पहले', ago_day:'कल', lakh_s:'लाख', crore_s:'करोड़',
-    photo_note:'सैंपल फ़ोटो। हमारी टीम की विज़िट के बाद असली फ़ोटो जोड़ी जाती हैं।', photos:'फ़ोटो',
+    photo_note:'सैंपल फ़ोटो। साइट विज़िट के बाद हमारी टीम GPS लोकेशन, तारीख और समय वाली असली फ़ोटो जोड़ती है।', photos:'फ़ोटो',
     types_title:'प्रॉपर्टी के प्रकार से देखें', services_title:'विक्रेता और खरीदार के लिए',
     sell_h:'ज़मीन बेचनी है?', sell_p:'लिस्टिंग से रजिस्ट्री तक एक ही टीम से बात करें।',
     sell_l1:'कॉल या छोटे फ़ॉर्म से अपनी ज़मीन के बारे में बताइए', sell_l2:'हमारी टीम साइट देखती है और हर कागज़ जाँचती है', sell_l3:'शुरुआती कीमत आप तय करते हैं',
@@ -171,7 +180,7 @@ const T = {
     details_title:'ज़मीन की जानकारी', f_possession:'कब्ज़ा', possession_val:'भौतिक, विक्रेता के पास',
     about_tpl:'{place} में {area} का {title}। हमारी टीम ने {date} को कागज़ जाँचे और साइट देखी। नीलामी से पहले आप भी साइट देख सकते हैं।',
     papers_title:'हमारी टीम ने ये कागज़ जाँचे', papers_when:'{date} को कागज़ जाँचे गए और साइट देखी गई', show_all_checks:'सभी {n} जाँच देखें', papers_verified:'{date} को प्रॉपर्टी बिक्री टीम ने सत्यापित किया', checked_on:'{date} को जाँचा',
-    papers_note:'इन कागज़ों की कॉपी रजिस्टर्ड बोलीदाताओं को दी जाती है।',
+    papers_note:'कोई भी ये कागज़ देख सकता है। डाउनलोड करने के लिए मोबाइल नंबर से रजिस्टर करें।',
     loc_title:'लोकेशन', loc_note:'पिन लगभग इलाका दिखाता है। साइट विज़िट में हमारी टीम सही प्लॉट दिखाती है।', directions:'रास्ता देखें',
     dates_title:'नीलामी की तारीखें', tl_visit:'साइट विज़िट', tl_visit_d:'{date} तक', tl_emd:'EMD जमा करें', tl_emd_d:'{date} तक',
     tl_start:'नीलामी शुरू', tl_end:'नीलामी खत्म', tl_confirm:'विक्रेता सबसे ऊँची बोली मंज़ूर करते हैं', tl_confirm_d:'नीलामी के बाद',
@@ -180,6 +189,15 @@ const T = {
     bid_step:'बोली बढ़ाने की रकम', book_visit:'साइट विज़िट बुक करें', call_us:'कॉल करें', whatsapp:'WhatsApp',
     wa_text:'नमस्ते, मुझे नीलामी {id} के बारे में जानना है।', visit_sub:'दिन चुनें। समय तय करने के लिए हमारी टीम आपको कॉल करेगी।', f_day:'पसंद का दिन',
     visit_done:'धन्यवाद, {name}। {day} की विज़िट तय करने के लिए हमारी टीम आपको {mobile} पर कॉल करेगी।',
+    geo_state:'बिहार', geo_ll:'अक्षांश {lat}° उ., देशांतर {lng}° पू.', geo_by:'प्रॉपर्टी बिक्री टीम द्वारा ली गई फ़ोटो',
+    docs_h:'दस्तावेज़', docs_sub:'हर कागज़ की कॉपी खोलकर देखें। हर कॉपी पर प्रॉपर्टी बिक्री का वॉटरमार्क होता है।',
+    doc_view:'देखें', doc_dl:'डाउनलोड', doc_dl_login:'डाउनलोड के लिए रजिस्टर करें', doc_alt:'प्रॉपर्टी बिक्री वॉटरमार्क वाली {name} की कॉपी',
+    doc_report:'सत्यापन रिपोर्ट', doc_report_p:'हमारी टीम की हर जाँच का सार', doc_map:'ज़मीन का नक्शा', doc_map_p:'हमारे अमीन द्वारा नापी गई प्लॉट की सीमा',
+    doc_copy:'दस्तावेज़ की कॉपी', doc_seller:'विक्रेता', doc_seller_val:'रजिस्टर्ड बोलीदाताओं को दिखाया जाता है', doc_status:'स्थिति', doc_ok:'सही पाया गया',
+    doc_checked:'{date} को प्रॉपर्टी बिक्री टीम ने जाँचा', doc_scan:'असली कागज़ की स्कैन कॉपी यहाँ लगेगी', doc_plot:'यह प्लॉट', doc_road:'सड़क', doc_north:'उ',
+    doc_sample:'यह प्रीव्यू के लिए सैंपल दस्तावेज़ है। कानूनी रिकॉर्ड नहीं।', doc_wm_view:'नीलामी {id} की प्रीव्यू कॉपी, {date}',
+    doc_wm_dl:'नीलामी {id} की कॉपी, {date} को {who} द्वारा डाउनलोड की गई', doc_mob:'मोबाइल नंबर ...{mob}', doc_bidder:'रजिस्टर्ड बोलीदाता',
+    doc_note:'वॉटरमार्क में लिखा होता है कि कॉपी किसने और कब डाउनलोड की। कृपया इसे नीलामी के बाहर साझा न करें।',
     nf_title:'यह नीलामी नहीं मिली', nf_p:'हो सकता है यह खत्म हो गई हो, या लिंक गलत हो।', joined_short:'शामिल'
   }
 };
@@ -291,7 +309,7 @@ if ($('#authForm')) $('#authForm').addEventListener('submit', e => {
   }
   if (!check(o, /^\d{4}$/.test(o.value), 'err_otp')) return;
   loggedIn = true;
-  try { sessionStorage.setItem('pb-auth', '1'); } catch {}
+  try { sessionStorage.setItem('pb-auth', '1'); sessionStorage.setItem('pb-mob', m.value.slice(-4)); } catch {}
   $('#authForm').hidden = true; $('#authDone').hidden = false;
   document.querySelector('.login').textContent = t('account');
   window.onLogin?.();
