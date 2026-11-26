@@ -163,7 +163,7 @@
       </ul>
     </div>
     <p class="copy">© 2026 Property Bikri</p>
-    <p class="credits"><span data-i18n="photos">Photos</span>: Suyash.dwivedi, Fj2304, Surajkumar9931, Ansh Mishra (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>); Shruti Singh, Joe, Abhijeet Gaikwad, Manoj V (<a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash</a>). Map data © OpenStreetMap contributors.</p>
+    <p class="credits"><span data-i18n="photos">Photos</span>: Suyash.dwivedi, Fj2304, Surajkumar9931, Ansh Mishra (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>); Shruti Singh, Joe, Abhijeet Gaikwad, Manoj V (<a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash</a>). Map data © OpenStreetMap contributors. Satellite imagery © Esri, Maxar, Earthstar Geographics.</p>
   </div>
 </footer>
 
@@ -372,9 +372,11 @@ function initGallery(){
   show(0);
 }
 
-// ---- Geotag stamp on each photo (GPS map camera style)
+// ---- Geotag stamp on each photo, laid out like a GPS map camera app (always English, as it is part of the photo)
 // shortcut: position and time are made up from the listing; real photos carry them in their EXIF data from the team's camera app.
-const shotPos = i => [p.lat + i * 0.00041, p.lng - i * 0.00037];
+// Small fixed jitter per photo so coordinates have all 6 digits, like a real GPS fix.
+const jitter = n => (n * 9301 + 49297) % 233280 / 233280 * 0.0003;
+const shotPos = i => [p.lat + i * 0.00041 + jitter(p.khesra + i), p.lng - i * 0.00037 + jitter(p.khata * 7 + i)];
 const shotTime = i => { const d = new Date(start - p.visited * D * 1000); d.setHours(11, 8 + i * 7, 0, 0); return +d; };
 // OSM tile that contains a point, plus the point's pixel inside that 256px tile.
 function tileFor(lat, lng, z = 16){
@@ -383,15 +385,18 @@ function tileFor(lat, lng, z = 16){
   return {z, x: Math.floor(xf), y: Math.floor(yf), px: (xf % 1) * 256, py: (yf % 1) * 256};
 }
 function renderGeo(){
+  const pad = n => String(n).padStart(2, '0');
   document.querySelectorAll('.geo').forEach((cap, i) => {
-    const [lat, lng] = shotPos(i), tl = tileFor(lat, lng);
-    const when = new Date(shotTime(i)).toLocaleString(loc(), {weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
-    cap.innerHTML = `<span class="geo-map"><img src="https://tile.openstreetmap.org/${tl.z}/${tl.x}/${tl.y}.png" alt="" loading="lazy"><b></b></span>
-      <span class="geo-txt"><b>${esc(p.place[li()])}, ${esc(t('geo_state'))}</b>
-      <span>${esc(t('geo_ll', {lat: lat.toFixed(5), lng: lng.toFixed(5)}))}</span>
-      <span>${esc(when)}</span><span class="geo-by">${esc(t('geo_by'))}</span></span>`;
-    cap.firstElementChild.style.setProperty('--px', tl.px.toFixed(1));
-    cap.firstElementChild.style.setProperty('--py', tl.py.toFixed(1));
+    const [lat, lng] = shotPos(i), tl = tileFor(lat, lng, 17), d = new Date(shotTime(i));
+    const when = `${d.toLocaleDateString('en-IN', {weekday:'long'})}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${d.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'})} GMT +05:30`;
+    cap.innerHTML = `<span class="geo-app"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 3"/><path d="M20 4v20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 5h10l-3 4 3 4H20z" fill="#E8A317"/></svg>Property Bikri</span>
+      <span class="geo-map"><img src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${tl.z}/${tl.y}/${tl.x}" alt="" loading="lazy"><b></b></span>
+      <span class="geo-txt"><b>${esc(p.place[0].split(', ').pop())}, Bihar, India</b>
+      <span>${esc(p.place[0])}, Bihar ${p.pin}, India</span>
+      <span>Lat ${lat.toFixed(6)}° Long ${lng.toFixed(6)}°</span>
+      <span>${esc(when)}</span></span>`;
+    cap.firstElementChild.nextElementSibling.style.setProperty('--px', tl.px.toFixed(1));
+    cap.firstElementChild.nextElementSibling.style.setProperty('--py', tl.py.toFixed(1));
   });
 }
 
@@ -629,7 +634,7 @@ function applyLang(){
   if (!p) { document.title = t('nf_title') + ' | Property Bikri'; return; }
   document.title = `${p.title[li()]}, ${p.place[li()]} | Property Bikri`;
   $('#crumbId').textContent = p.id;
-  renderHead(); renderCard(); renderBar(); renderDetails(); renderPapers(); renderTimeline(); renderBids(); renderSimilar(); renderGeo(); renderDocs();
+  renderHead(); renderCard(); renderBar(); renderDetails(); renderPapers(); renderTimeline(); renderBids(); renderSimilar(); renderDocs();
 }
 
 setInterval(() => {
@@ -646,7 +651,7 @@ if (p?.live) setInterval(() => {
 }, 12000);
 
 if (p) {
-  initGallery(); initMap(); initTabs();
+  initGallery(); renderGeo(); initMap(); initTabs();
 } else {
   $('#page').hidden = true; $('#similarSec').hidden = true; $('#mbar').hidden = true; $('.crumbs').hidden = true;
   $('#notFound').hidden = false;

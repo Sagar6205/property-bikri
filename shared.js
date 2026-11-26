@@ -89,7 +89,6 @@ const T = {
     bid_step:'Bid increase', book_visit:'Book a site visit', call_us:'Call us', whatsapp:'WhatsApp',
     wa_text:'Hi, I want to know about auction {id}.', visit_sub:'Choose a day. Our team will call you to confirm the time.', f_day:'Preferred day',
     visit_done:'Thanks, {name}. Our team will call you on {mobile} to confirm your visit on {day}.',
-    geo_state:'Bihar', geo_ll:'Lat {lat}° N, Long {lng}° E', geo_by:'Photo by Property Bikri team',
     docs_h:'Documents', docs_sub:'Open a copy of each paper. Every copy carries the Property Bikri watermark.',
     doc_view:'Preview', doc_dl:'Download', doc_dl_login:'Register to download', doc_alt:'Copy of {name} with Property Bikri watermark',
     doc_report:'Verification report', doc_report_p:'Summary of every check by our team', doc_map:'Land map (naksha)', doc_map_p:'Plot boundary measured by our amin',
@@ -189,7 +188,6 @@ const T = {
     bid_step:'बोली बढ़ाने की रकम', book_visit:'साइट विज़िट बुक करें', call_us:'कॉल करें', whatsapp:'WhatsApp',
     wa_text:'नमस्ते, मुझे नीलामी {id} के बारे में जानना है।', visit_sub:'दिन चुनें। समय तय करने के लिए हमारी टीम आपको कॉल करेगी।', f_day:'पसंद का दिन',
     visit_done:'धन्यवाद, {name}। {day} की विज़िट तय करने के लिए हमारी टीम आपको {mobile} पर कॉल करेगी।',
-    geo_state:'बिहार', geo_ll:'अक्षांश {lat}° उ., देशांतर {lng}° पू.', geo_by:'प्रॉपर्टी बिक्री टीम द्वारा ली गई फ़ोटो',
     docs_h:'दस्तावेज़', docs_sub:'हर कागज़ की कॉपी खोलकर देखें। हर कॉपी पर प्रॉपर्टी बिक्री का वॉटरमार्क होता है।',
     doc_view:'देखें', doc_dl:'डाउनलोड', doc_dl_login:'डाउनलोड के लिए रजिस्टर करें', doc_alt:'प्रॉपर्टी बिक्री वॉटरमार्क वाली {name} की कॉपी',
     doc_report:'सत्यापन रिपोर्ट', doc_report_p:'हमारी टीम की हर जाँच का सार', doc_map:'ज़मीन का नक्शा', doc_map_p:'हमारे अमीन द्वारा नापी गई प्लॉट की सीमा',
@@ -224,14 +222,14 @@ const BUDGETS = { any:[0,Infinity], u10:[0,1e6], '10_25':[1e6,2.5e6], '25_50':[2
 // TODO: add photos: [...] per listing from the verification team's site visit, and show them in the table and detail view.
 const D = 86400, H = 3600;
 const DATA = [
-  {id:'PB-1001', visited:6, img:'plot', lat:25.6337, lng:85.0469, type:'residential', district:'patna', title:['Residential plot','आवासीय प्लॉट'], area:['3 katha','3 कट्ठा'], place:['Danapur, Patna','दानापुर, पटना'], price:1450000, live:true, secs:18*60+25, thana:21, khata:145, khesra:812},
-  {id:'PB-1024', visited:4, img:'house', lat:25.5946, lng:85.164, type:'residential', district:'patna', title:['House with 2 rooms','2 कमरों वाला मकान'], area:['2.5 katha','2.5 कट्ठा'], place:['Kankarbagh, Patna','कंकड़बाग, पटना'], price:2800000, secs:2*D+4*H+12*60, thana:7, khata:62, khesra:1290},
-  {id:'PB-1027', visited:9, img:'plot', lat:26.121, lng:85.8962, type:'residential', district:'darbhanga', title:['Residential plot','आवासीय प्लॉट'], area:['4 katha','4 कट्ठा'], place:['Laheriasarai, Darbhanga','लहेरियासराय, दरभंगा'], price:2200000, secs:3*D+2*H, thana:40, khata:201, khesra:967},
-  {id:'PB-1025', visited:5, img:'shop', lat:26.1209, lng:85.3647, type:'commercial', district:'muzaffarpur', title:['Shop plot on main road','मुख्य सड़क पर दुकान का प्लॉट'], area:['1,800 sq ft','1,800 वर्ग फ़ीट'], place:['Station Road, Muzaffarpur','स्टेशन रोड, मुज़फ़्फ़रपुर'], price:4200000, secs:4*D+12*H, thana:33, khata:310, khesra:2045},
-  {id:'PB-1026', visited:11, img:'farm', lat:24.6961, lng:84.9869, type:'agricultural', district:'gaya', title:['Farm land with boring','बोरिंग वाली खेती की ज़मीन'], area:['1 bigha','1 बीघा'], place:['Bodh Gaya, Gaya','बोधगया, गया'], price:1850000, secs:6*D+8*H, thana:12, khata:88, khesra:455},
-  {id:'PB-1028', visited:8, img:'rice', lat:25.388, lng:86.932, type:'agricultural', district:'bhagalpur', title:['Farm land','खेती की ज़मीन'], area:['45 decimal','45 डिसमिल'], place:['Bihpur, Bhagalpur','बिहपुर, भागलपुर'], price:960000, secs:9*D+5*H, thana:18, khata:57, khesra:333},
-  {id:'PB-1029', visited:3, img:'godown', lat:25.6858, lng:85.2146, type:'industrial', district:'vaishali', title:['Land for godown','गोदाम के लिए ज़मीन'], area:['10 katha','10 कट्ठा'], place:['Hajipur, Vaishali','हाजीपुर, वैशाली'], price:7500000, secs:12*D+1*H, thana:26, khata:402, khesra:1876},
-  {id:'PB-1030', visited:12, img:'pond', lat:25.8556, lng:87.539, type:'other', district:'purnia', title:['Pond with land','ज़मीन के साथ तालाब'], area:['2 bigha','2 बीघा'], place:['Kasba, Purnia','कसबा, पूर्णिया'], price:1500000, secs:14*D+3*H, thana:9, khata:115, khesra:621}
+  {id:'PB-1001', pin:'801503', visited:6, img:'plot', lat:25.6337, lng:85.0469, type:'residential', district:'patna', title:['Residential plot','आवासीय प्लॉट'], area:['3 katha','3 कट्ठा'], place:['Danapur, Patna','दानापुर, पटना'], price:1450000, live:true, secs:18*60+25, thana:21, khata:145, khesra:812},
+  {id:'PB-1024', pin:'800020', visited:4, img:'house', lat:25.5946, lng:85.164, type:'residential', district:'patna', title:['House with 2 rooms','2 कमरों वाला मकान'], area:['2.5 katha','2.5 कट्ठा'], place:['Kankarbagh, Patna','कंकड़बाग, पटना'], price:2800000, secs:2*D+4*H+12*60, thana:7, khata:62, khesra:1290},
+  {id:'PB-1027', pin:'846001', visited:9, img:'plot', lat:26.121, lng:85.8962, type:'residential', district:'darbhanga', title:['Residential plot','आवासीय प्लॉट'], area:['4 katha','4 कट्ठा'], place:['Laheriasarai, Darbhanga','लहेरियासराय, दरभंगा'], price:2200000, secs:3*D+2*H, thana:40, khata:201, khesra:967},
+  {id:'PB-1025', pin:'842001', visited:5, img:'shop', lat:26.1209, lng:85.3647, type:'commercial', district:'muzaffarpur', title:['Shop plot on main road','मुख्य सड़क पर दुकान का प्लॉट'], area:['1,800 sq ft','1,800 वर्ग फ़ीट'], place:['Station Road, Muzaffarpur','स्टेशन रोड, मुज़फ़्फ़रपुर'], price:4200000, secs:4*D+12*H, thana:33, khata:310, khesra:2045},
+  {id:'PB-1026', pin:'824231', visited:11, img:'farm', lat:24.6961, lng:84.9869, type:'agricultural', district:'gaya', title:['Farm land with boring','बोरिंग वाली खेती की ज़मीन'], area:['1 bigha','1 बीघा'], place:['Bodh Gaya, Gaya','बोधगया, गया'], price:1850000, secs:6*D+8*H, thana:12, khata:88, khesra:455},
+  {id:'PB-1028', pin:'853201', visited:8, img:'rice', lat:25.388, lng:86.932, type:'agricultural', district:'bhagalpur', title:['Farm land','खेती की ज़मीन'], area:['45 decimal','45 डिसमिल'], place:['Bihpur, Bhagalpur','बिहपुर, भागलपुर'], price:960000, secs:9*D+5*H, thana:18, khata:57, khesra:333},
+  {id:'PB-1029', pin:'844101', visited:3, img:'godown', lat:25.6858, lng:85.2146, type:'industrial', district:'vaishali', title:['Land for godown','गोदाम के लिए ज़मीन'], area:['10 katha','10 कट्ठा'], place:['Hajipur, Vaishali','हाजीपुर, वैशाली'], price:7500000, secs:12*D+1*H, thana:26, khata:402, khesra:1876},
+  {id:'PB-1030', pin:'854330', visited:12, img:'pond', lat:25.8556, lng:87.539, type:'other', district:'purnia', title:['Pond with land','ज़मीन के साथ तालाब'], area:['2 bigha','2 बीघा'], place:['Kasba, Purnia','कसबा, पूर्णिया'], price:1500000, secs:14*D+3*H, thana:9, khata:115, khesra:621}
 ];
 const start = Date.now();
 DATA.forEach((p, i) => {

@@ -428,14 +428,17 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
 .g-track::-webkit-scrollbar{display:none}
 .g-slide{flex:0 0 100%;position:relative;margin:0;overflow:hidden;scroll-snap-align:start}
 .g-slide > img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 clamp(1.7rem,5vw,3.2rem)/1 var(--display);color:rgba(255,255,255,.42);text-shadow:0 1px 3px rgba(0,0,0,.3);transform:rotate(-16deg)}
-.geo{position:absolute;left:12px;bottom:12px;max-width:min(470px,calc(100% - 24px));display:flex;gap:10px;align-items:center;padding:8px 12px 8px 8px;border-radius:10px;background:rgba(12,30,20,.74);color:#fff;font-size:.8rem;line-height:1.35}
-.geo-map{--b:76px;--ox:clamp(calc(var(--b) - 256px),calc(var(--b) / 2 - var(--px) * 1px),0px);--oy:clamp(calc(var(--b) - 256px),calc(var(--b) / 2 - var(--py) * 1px),0px);position:relative;flex:none;width:var(--b);height:var(--b);overflow:hidden;border-radius:6px;background:#DDE5D9;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 clamp(1.5rem,4vw,2.6rem)/1 var(--display);color:rgba(255,255,255,.3);text-shadow:0 1px 2px rgba(0,0,0,.2)}
+/* Geotag stamp: GPS map camera layout, system font like a phone camera app */
+.geo{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:10px;align-items:stretch;padding:8px;border-radius:8px;background:rgba(0,0,0,.52);color:#fff;font:400 .8rem/1.38 Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.geo-app{position:absolute;right:0;bottom:100%;margin-bottom:6px;display:flex;gap:5px;align-items:center;padding:3px 8px 3px 5px;border-radius:5px;background:rgba(0,0,0,.52);font-size:.72rem;font-weight:700}
+.geo-app svg{width:16px;height:16px}
+.geo-map{--b:92px;--ox:clamp(calc(var(--b) - 256px),calc(var(--b) / 2 - var(--px) * 1px),0px);--oy:clamp(calc(var(--b) - 256px),calc(var(--b) / 2 - var(--py) * 1px),0px);position:relative;flex:none;width:var(--b);height:var(--b);overflow:hidden;border-radius:4px;background:#3d4a3a}
 .geo-map img{position:absolute;width:256px;height:256px;max-width:none;left:var(--ox);top:var(--oy)}
-.geo-map b{position:absolute;left:calc(var(--ox) + var(--px) * 1px);top:calc(var(--oy) + var(--py) * 1px);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sindoor);box-shadow:0 0 0 2px #fff}
-.geo-txt{display:flex;flex-direction:column;min-width:0;font-variant-numeric:tabular-nums}
-.geo-txt b{font-size:.88rem}
-.geo-by{color:var(--haldi);font-weight:600}
+.geo-map b{position:absolute;left:calc(var(--ox) + var(--px) * 1px);top:calc(var(--oy) + var(--py) * 1px);width:16px;height:16px;margin:-16px 0 0 -8px;border-radius:50% 50% 50% 0;background:#EA4335;transform:rotate(-45deg);transform-origin:50% 50%;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.geo-map b::after{content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#7a1a12}
+.geo-txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.geo-txt b{font-size:1.05rem;font-weight:600}
 .g-btn{position:absolute;top:calc(50% - 30px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;font-size:1.15rem;cursor:pointer;box-shadow:0 4px 14px rgba(8,28,18,.25)}
 .g-prev{left:12px}
 .g-next{right:12px}
@@ -570,10 +573,12 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
   .papers li{padding:10px 12px}
   .papers:not(.open) li:nth-child(n+5){display:none}
   .papers-more{display:flex;width:100%;margin-top:10px}
-  .geo{left:8px;bottom:8px;gap:8px;padding:6px 8px 6px 6px;font-size:.68rem;line-height:1.3}
-  .geo-map{--b:54px}
-  .geo-txt b{font-size:.74rem}
-  .wm{font-size:1.6rem}
+  .geo{left:6px;right:6px;bottom:6px;gap:7px;padding:5px;border-radius:6px;font-size:.6rem;line-height:1.3}
+  .geo-map{--b:60px}
+  .geo-txt b{font-size:.76rem}
+  .geo-app{font-size:.58rem;margin-bottom:4px;padding:2px 6px 2px 4px}
+  .geo-app svg{width:12px;height:12px}
+  .wm{font-size:1.3rem}
   .doc-list li{gap:10px;padding:10px}
   .doc-acts [data-dl]{display:none}
   .doc-acts .btn{padding:8px 12px}
