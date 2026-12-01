@@ -97,7 +97,7 @@ section.block{padding:56px 0}
 .block h2{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.15;margin:0 0 6px}
 .block .lede{color:var(--muted);margin:0 0 22px;max-width:62ch}
 #listings{padding-top:40px}
-.list-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.list-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
 .count{color:var(--muted);font-weight:600;margin-bottom:22px;white-space:nowrap}
 .table-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 table{width:100%;border-collapse:collapse}
@@ -115,8 +115,10 @@ td.loc .addr{display:block}
 td.loc .addr i{display:none}
 .role{display:inline-block;font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:4px;background:var(--surface-2);color:var(--muted)}
 .role-owner{background:var(--field-soft);color:var(--field-text)}
-.gps-link{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:.88rem;font-weight:700;color:var(--field-text);text-underline-offset:3px;white-space:nowrap}
-.gps-link i{color:#16A34A;font-size:1.15rem}
+.gps-link{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 12px 4px 8px;font-size:.86rem;font-weight:700;color:var(--field-text);background:var(--field-soft);border:1.5px solid var(--field);border-radius:999px;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.gps-link i{color:var(--sindoor);font-size:1.1rem}
+.gps-link:hover{background:var(--field);color:#fff}
+.gps-link:hover i{color:#fff}
 td.price{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.price s{display:block;font-size:.88rem;color:var(--muted)}
 td.price strong{display:block;font-size:1.1rem;color:var(--field-text)}
@@ -126,11 +128,6 @@ td.act{white-space:nowrap}
 td.act .btn{display:flex;width:100%}
 td.act .btn + .btn{margin-top:6px}
 .m-id{display:none}
-.trust-bar{display:flex;gap:14px;align-items:center;padding:14px 16px;background:var(--field-soft);border-bottom:1px solid var(--line)}
-.trust-bar > i{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--field);color:#fff;font-size:1.3rem}
-.trust-bar b{display:block;line-height:1.3}
-.trust-bar span{font-size:.9rem;color:var(--muted)}
-.trust-bar a{margin-left:auto;white-space:nowrap;font-weight:600;color:var(--field-text)}
 .empty{padding:40px 16px;color:var(--muted)}
 .empty button{margin-top:10px}
 
@@ -382,11 +379,6 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
   #listings{padding-top:28px}
   .list-head{display:block}
   .count{display:block;margin:-8px 0 12px}
-  .trust-bar{padding:12px;gap:10px}
-  .trust-bar > i{width:34px;height:34px;font-size:1.1rem}
-  .trust-bar b{font-size:.92rem}
-  .trust-bar span{display:none}
-  .trust-bar a{font-size:.85rem}
   .table-box{margin:0 -16px;border-radius:0;border-inline:0}
   tbody{grid-template-columns:1fr;padding:10px}
   tr{padding:12px}
