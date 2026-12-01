@@ -1,8 +1,8 @@
 // Translations, sample listings and helpers.
 const T = {
   en: {
-    tagline:'Online property sale, Bihar', nav_home:'Home', nav_types:'Property types', nav_how:'How it works', wa_contact:'WhatsApp contact',
-    admin_login:'Admin login', buyer_login:'Buyer login', account:'My account', menu:'Menu', lang_btn:'हिंदी', skip:'Skip to properties',
+    tagline:'Online property sale, Bihar', nav_home:'Home', nav_props:'Properties', nav_how:'How it works', nav_help:'Help',
+    login:'Login / Register', account:'My account', menu:'Menu', lang_btn:'हिंदी', skip:'Skip to properties',
     s1_l1:'Buy and sell land', s1_l2:'online in Bihar,', s1_l3:'the easy way', s1_p1:'Reach more buyers', s1_p2:'Papers checked by our team', s1_p3:'A fair and better price', s1_cta:'Register now',
     s2_l1:'Checked papers,', s2_l2:'verified land,', s2_l3:'fair price', s2_p1:'Khatiyan, LPC and mutation checked', s2_p2:'Site photos with GPS location', s2_p3:'Agreement prepared by us', s2_cta:'Sell your property',
     s3_l1:'Land below', s3_l2:'market price', s3_l3:'in your district', s3_p1:'Discounts up to 50%', s3_p2:'Direct from owners and brokers', s3_p3:'Help on call in Hindi', s3_cta:'See properties',
@@ -11,9 +11,9 @@ const T = {
     t_all:'All types', t_residential:'Residential', t_commercial:'Commercial', t_agricultural:'Agricultural', t_industrial:'Industrial', t_other:'Other',
     m1:'Papers checked by our own team', m2:'Site visit with GPS photos', m3:'Agreement prepared by us', m4:'Discounts up to 50%', m5:'Help on call in Hindi', m6:'Register with your mobile number',
     sec_list:'Properties for sale', sec_list_sub:'Our team has checked the papers of every property below. Tap View PDF to see them, Open for photos, or Contact for enquiry to ask us on WhatsApp.',
-    th_id:'Property ID', th_property:'Property / Plot', th_location:'Location', th_owner:'Owner / Broker', th_docs:'Documents', th_price:'Starting price', th_discount:'Discount', th_open:'Open / Enquiry',
+    th_id:'Property ID', th_property:'Property / Plot', th_location:'Location', th_owner:'Owned by', th_docs:'Documents', th_price:'Price', mkt_price:'Market price', th_discount:'Discount', th_open:'Open / Enquiry',
     view_gps:'View GPS', docs_btn:'View PDF', open:'Open', role_owner:'Owner', role_broker:'Broker',
-    u_sqft:'per sq ft', u_katha:'per katha', u_decimal:'per decimal', total:'Total {amt}', below_market:'{n}% below market price',
+    below_market:'{n}% below market price',
     count_one:'1 property', count_many:'{n} properties', empty:'No property matches this search.', clear:'Show all properties',
     trust_h:'Every listing here is verified by our own team', trust_p:'Khatiyan, jamabandi, mutation, LPC, rent receipt and a site visit are checked before a property is listed.',
     trust_link:'See what we check', verified_label:'Verified by Property Bikri team', lakh:'lakh', crore:'crore', lakh_s:'L', crore_s:'Cr',
@@ -67,19 +67,19 @@ const T = {
     sell_title:'Sell your property', sell_sub:'Share a few details. Our verification team will call you to fix a site visit.', f_name:'Your name', sell_btn:'Request a call',
     sell_done:'Thanks, {name}. Our team will call you on {mobile}.',
     f_area:'Area', f_district:'District', f_mauza:'Mauza', f_thana:'Thana no.', f_khata:'Khata no.', f_khesra:'Khesra no.',
-    call_us:'Call', whatsapp:'WhatsApp', enquire:'Contact for enquiry', enq_msg:'Hi Property Bikri, I want to enquire about this property.\n\nProperty ID: {id}\nProperty: {title}, {area}\nLocation: {place}\nStarting price: {rate} {unit} (total {total})\nDiscount: {disc}%\n{who}: {owner}\n\n{url}',
+    call_us:'Call', whatsapp:'WhatsApp', enquire:'Contact for enquiry', enq_msg:'Hi Property Bikri, I want to enquire about this property.\n\nProperty ID: {id}\nProperty: {title}, {area}\nLocation: {place}\nPrice: {total} (market price {mrp})\nDiscount: {disc}%\nOwned by: {who}\n\n{url}',
     photo_note:'Sample photo. Our team adds real site photos with GPS location, date and time.',
     pdf_pages:'{n} pages, verified copy', dl_pdf:'Download PDF', share:'Share', pdf_loading:'Preparing documents',
     pdf_fail:'The PDF could not be made. Check your internet connection and try again.', share_text:'Documents for property {id} on Property Bikri: {url}',
     doc_note:'Every page carries the Property Bikri watermark and the date it was made.',
     doc_copy:'Document copy', doc_report:'Verification report', doc_report_p:'Summary of every check by our team', doc_map:'Land map (naksha)', doc_map_p:'Plot boundary measured by our amin',
-    doc_seller:'Seller', doc_status:'Status', doc_ok:'In order', doc_checked:'Checked by the Property Bikri team on {date}',
+    doc_status:'Status', doc_ok:'In order', doc_checked:'Checked by the Property Bikri team on {date}',
     doc_scan:'Scan of the original paper goes here', doc_plot:'This plot', doc_road:'Road', doc_north:'N', papers_title:'Papers checked by our team', stamp_mid:'VERIFIED',
     doc_sample:'Sample document for this preview. Not a legal record.', doc_wm:'Copy for property {id}, made on {date}{who}', doc_mob:', mobile ending {mob}', page_of:'Page {n} of {total}'
   },
   hi: {
-    tagline:'बिहार की ऑनलाइन प्रॉपर्टी बिक्री', nav_home:'होम', nav_types:'प्रॉपर्टी के प्रकार', nav_how:'कैसे काम करता है', wa_contact:'WhatsApp संपर्क',
-    admin_login:'एडमिन लॉगिन', buyer_login:'खरीदार लॉगिन', account:'मेरा खाता', menu:'मेन्यू', lang_btn:'English', skip:'सीधे प्रॉपर्टी पर जाएँ',
+    tagline:'बिहार की ऑनलाइन प्रॉपर्टी बिक्री', nav_home:'होम', nav_props:'प्रॉपर्टी', nav_how:'कैसे काम करता है', nav_help:'मदद',
+    login:'लॉगिन / रजिस्टर', account:'मेरा खाता', menu:'मेन्यू', lang_btn:'English', skip:'सीधे प्रॉपर्टी पर जाएँ',
     s1_l1:'ज़मीन की', s1_l2:'ऑनलाइन बिक्री', s1_l3:'अब आसान', s1_p1:'अधिक खरीदारों तक पहुँच', s1_p2:'हमारी टीम करती है कागज़ों की जाँच', s1_p3:'बेहतर और उचित मूल्य', s1_cta:'अभी रजिस्टर करें',
     s2_l1:'सही कागज़,', s2_l2:'सही ज़मीन,', s2_l3:'सही दाम', s2_p1:'खतियान, एलपीसी और दाखिल-ख़ारिज की जाँच', s2_p2:'GPS लोकेशन वाली साइट फ़ोटो', s2_p3:'एग्रीमेंट हम बनाते हैं', s2_cta:'अपनी प्रॉपर्टी बेचें',
     s3_l1:'बाज़ार से कम', s3_l2:'दाम पर ज़मीन', s3_l3:'आपके ज़िले में', s3_p1:'50% तक की छूट', s3_p2:'सीधे मालिक और ब्रोकर से', s3_p3:'हिंदी में फ़ोन पर मदद', s3_cta:'प्रॉपर्टी देखें',
@@ -88,9 +88,9 @@ const T = {
     t_all:'सभी प्रकार', t_residential:'आवासीय', t_commercial:'व्यावसायिक', t_agricultural:'कृषि', t_industrial:'औद्योगिक', t_other:'अन्य',
     m1:'हमारी अपनी टीम कागज़ जाँचती है', m2:'GPS फ़ोटो के साथ साइट विज़िट', m3:'एग्रीमेंट हम बनाते हैं', m4:'50% तक की छूट', m5:'हिंदी में फ़ोन पर मदद', m6:'मोबाइल नंबर से रजिस्ट्रेशन',
     sec_list:'बिक्री के लिए प्रॉपर्टी', sec_list_sub:'नीचे दी गई हर प्रॉपर्टी के कागज़ हमारी टीम जाँच चुकी है। कागज़ देखने के लिए "PDF देखें", फ़ोटो के लिए "खोलें", और WhatsApp पर पूछने के लिए "पूछताछ के लिए संपर्क करें" दबाएँ।',
-    th_id:'प्रॉपर्टी आईडी', th_property:'प्रॉपर्टी / प्लॉट', th_location:'जगह', th_owner:'मालिक / ब्रोकर', th_docs:'दस्तावेज़', th_price:'शुरुआती कीमत', th_discount:'छूट', th_open:'खोलें / पूछताछ',
+    th_id:'प्रॉपर्टी आईडी', th_property:'प्रॉपर्टी / प्लॉट', th_location:'जगह', th_owner:'किसकी प्रॉपर्टी', th_docs:'दस्तावेज़', th_price:'कीमत', mkt_price:'बाज़ार भाव', th_discount:'छूट', th_open:'खोलें / पूछताछ',
     view_gps:'GPS देखें', docs_btn:'PDF देखें', open:'खोलें', role_owner:'मालिक', role_broker:'ब्रोकर',
-    u_sqft:'प्रति वर्ग फ़ीट', u_katha:'प्रति कट्ठा', u_decimal:'प्रति डिसमिल', total:'कुल {amt}', below_market:'बाज़ार भाव से {n}% कम',
+    below_market:'बाज़ार भाव से {n}% कम',
     count_one:'1 प्रॉपर्टी', count_many:'{n} प्रॉपर्टी', empty:'इस खोज से कोई प्रॉपर्टी नहीं मिली।', clear:'सभी प्रॉपर्टी दिखाएँ',
     trust_h:'यहाँ की हर लिस्टिंग हमारी अपनी टीम ने जाँची है', trust_p:'लिस्ट करने से पहले खतियान, जमाबंदी, दाखिल-ख़ारिज, एलपीसी, लगान रसीद और साइट विज़िट की जाँच होती है।',
     trust_link:'हम क्या जाँचते हैं', verified_label:'प्रॉपर्टी बिक्री टीम द्वारा सत्यापित', lakh:'लाख', crore:'करोड़', lakh_s:'लाख', crore_s:'करोड़',
@@ -144,13 +144,13 @@ const T = {
     sell_title:'अपनी प्रॉपर्टी बेचें', sell_sub:'थोड़ी जानकारी दें। हमारी जाँच टीम साइट विज़िट तय करने के लिए आपको कॉल करेगी।', f_name:'आपका नाम', sell_btn:'कॉल का अनुरोध करें',
     sell_done:'धन्यवाद, {name}। हमारी टीम आपको {mobile} पर कॉल करेगी।',
     f_area:'रकबा', f_district:'ज़िला', f_mauza:'मौज़ा', f_thana:'थाना नं.', f_khata:'खाता नं.', f_khesra:'खेसरा नं.',
-    call_us:'कॉल करें', whatsapp:'WhatsApp', enquire:'पूछताछ के लिए संपर्क करें', enq_msg:'नमस्ते प्रॉपर्टी बिक्री, मुझे इस प्रॉपर्टी के बारे में जानकारी चाहिए।\n\nप्रॉपर्टी आईडी: {id}\nप्रॉपर्टी: {title}, {area}\nजगह: {place}\nशुरुआती कीमत: {rate} {unit} (कुल {total})\nछूट: {disc}%\n{who}: {owner}\n\n{url}',
+    call_us:'कॉल करें', whatsapp:'WhatsApp', enquire:'पूछताछ के लिए संपर्क करें', enq_msg:'नमस्ते प्रॉपर्टी बिक्री, मुझे इस प्रॉपर्टी के बारे में जानकारी चाहिए।\n\nप्रॉपर्टी आईडी: {id}\nप्रॉपर्टी: {title}, {area}\nजगह: {place}\nकीमत: {total} (बाज़ार भाव {mrp})\nछूट: {disc}%\nकिसकी प्रॉपर्टी: {who}\n\n{url}',
     photo_note:'सैंपल फ़ोटो। हमारी टीम GPS लोकेशन, तारीख और समय वाली असली साइट फ़ोटो जोड़ती है।',
     pdf_pages:'{n} पेज, सत्यापित कॉपी', dl_pdf:'PDF डाउनलोड करें', share:'शेयर करें', pdf_loading:'दस्तावेज़ तैयार हो रहे हैं',
     pdf_fail:'PDF नहीं बन पाई। इंटरनेट कनेक्शन देखें और फिर कोशिश करें।', share_text:'प्रॉपर्टी बिक्री पर प्रॉपर्टी {id} के दस्तावेज़: {url}',
     doc_note:'हर पेज पर प्रॉपर्टी बिक्री का वॉटरमार्क और बनने की तारीख होती है।',
     doc_copy:'दस्तावेज़ की कॉपी', doc_report:'सत्यापन रिपोर्ट', doc_report_p:'हमारी टीम की हर जाँच का सार', doc_map:'ज़मीन का नक्शा', doc_map_p:'हमारे अमीन द्वारा नापी गई प्लॉट की सीमा',
-    doc_seller:'विक्रेता', doc_status:'स्थिति', doc_ok:'सही पाया गया', doc_checked:'{date} को प्रॉपर्टी बिक्री टीम ने जाँचा',
+    doc_status:'स्थिति', doc_ok:'सही पाया गया', doc_checked:'{date} को प्रॉपर्टी बिक्री टीम ने जाँचा',
     doc_scan:'असली कागज़ की स्कैन कॉपी यहाँ लगेगी', doc_plot:'यह प्लॉट', doc_road:'सड़क', doc_north:'उ', papers_title:'हमारी टीम ने ये कागज़ जाँचे', stamp_mid:'सत्यापित',
     doc_sample:'यह प्रीव्यू के लिए सैंपल दस्तावेज़ है। कानूनी रिकॉर्ड नहीं।', doc_wm:'प्रॉपर्टी {id} की कॉपी, {date}{who}', doc_mob:', मोबाइल नंबर ...{mob}', page_of:'पेज {n} / {total}'
   }
@@ -177,14 +177,14 @@ const IMG = {
 // Sample listings. rate = starting price per unit; price = total; discount = % below market rate (team estimate).
 const D = 86400;
 const DATA = [
-  {id:'PB-1001', pin:'801503', visited:6, img:'plot', lat:25.6337, lng:85.0469, type:'residential', district:'patna', title:['Residential plot','आवासीय प्लॉट'], area:['2,400 sq ft','2,400 वर्ग फ़ीट'], place:['Danapur, Patna','दानापुर, पटना'], rate:1000, unit:'sqft', price:2400000, discount:50, owner:['Sunil Kumar','सुनील कुमार'], role:'owner', thana:21, khata:145, khesra:812},
-  {id:'PB-1024', pin:'800020', visited:4, img:'house', lat:25.5946, lng:85.164, type:'residential', district:'patna', title:['House with 2 rooms','2 कमरों वाला मकान'], area:['2.5 katha','2.5 कट्ठा'], place:['Kankarbagh, Patna','कंकड़बाग, पटना'], rate:1120000, unit:'katha', price:2800000, discount:20, owner:['Rakesh Sinha','राकेश सिन्हा'], role:'broker', thana:7, khata:62, khesra:1290},
-  {id:'PB-1027', pin:'846001', visited:9, img:'plot', lat:26.121, lng:85.8962, type:'residential', district:'darbhanga', title:['Residential plot','आवासीय प्लॉट'], area:['4 katha','4 कट्ठा'], place:['Laheriasarai, Darbhanga','लहेरियासराय, दरभंगा'], rate:550000, unit:'katha', price:2200000, discount:15, owner:['Meena Devi','मीना देवी'], role:'owner', thana:40, khata:201, khesra:967},
-  {id:'PB-1025', pin:'842001', visited:5, img:'shop', lat:26.1209, lng:85.3647, type:'commercial', district:'muzaffarpur', title:['Shop plot on main road','मुख्य सड़क पर दुकान का प्लॉट'], area:['1,800 sq ft','1,800 वर्ग फ़ीट'], place:['Station Road, Muzaffarpur','स्टेशन रोड, मुज़फ़्फ़रपुर'], rate:2350, unit:'sqft', price:4230000, discount:30, owner:['Mohd. Arif','मो. आरिफ़'], role:'broker', thana:33, khata:310, khesra:2045},
-  {id:'PB-1026', pin:'824231', visited:11, img:'farm', lat:24.6961, lng:84.9869, type:'agricultural', district:'gaya', title:['Farm land with boring','बोरिंग वाली खेती की ज़मीन'], area:['20 katha','20 कट्ठा'], place:['Bodh Gaya, Gaya','बोधगया, गया'], rate:92500, unit:'katha', price:1850000, discount:10, owner:['Ramesh Yadav','रमेश यादव'], role:'owner', thana:12, khata:88, khesra:455},
-  {id:'PB-1028', pin:'853201', visited:8, img:'rice', lat:25.388, lng:86.932, type:'agricultural', district:'bhagalpur', title:['Farm land','खेती की ज़मीन'], area:['45 decimal','45 डिसमिल'], place:['Bihpur, Bhagalpur','बिहपुर, भागलपुर'], rate:21500, unit:'decimal', price:967500, discount:25, owner:['Pooja Kumari','पूजा कुमारी'], role:'owner', thana:18, khata:57, khesra:333},
-  {id:'PB-1029', pin:'844101', visited:3, img:'godown', lat:25.6858, lng:85.2146, type:'industrial', district:'vaishali', title:['Land for godown','गोदाम के लिए ज़मीन'], area:['10 katha','10 कट्ठा'], place:['Hajipur, Vaishali','हाजीपुर, वैशाली'], rate:750000, unit:'katha', price:7500000, discount:12, owner:['Vikash Singh','विकास सिंह'], role:'broker', thana:26, khata:402, khesra:1876},
-  {id:'PB-1030', pin:'854330', visited:12, img:'pond', lat:25.8556, lng:87.539, type:'other', district:'purnia', title:['Pond with land','ज़मीन के साथ तालाब'], area:['40 katha','40 कट्ठा'], place:['Kasba, Purnia','कसबा, पूर्णिया'], rate:37500, unit:'katha', price:1500000, discount:18, owner:['Nasir Ansari','नासिर अंसारी'], role:'owner', thana:9, khata:115, khesra:621}
+  {id:'PB-1001', pin:'801503', visited:6, img:'plot', lat:25.6337, lng:85.0469, type:'residential', district:'patna', title:['Residential plot','आवासीय प्लॉट'], area:['2,400 sq ft','2,400 वर्ग फ़ीट'], place:['Danapur, Patna','दानापुर, पटना'], price:2400000, discount:50, role:'owner', thana:21, khata:145, khesra:812},
+  {id:'PB-1024', pin:'800020', visited:4, img:'house', lat:25.5946, lng:85.164, type:'residential', district:'patna', title:['House with 2 rooms','2 कमरों वाला मकान'], area:['2.5 katha','2.5 कट्ठा'], place:['Kankarbagh, Patna','कंकड़बाग, पटना'], price:2800000, discount:20, role:'broker', thana:7, khata:62, khesra:1290},
+  {id:'PB-1027', pin:'846001', visited:9, img:'plot', lat:26.121, lng:85.8962, type:'residential', district:'darbhanga', title:['Residential plot','आवासीय प्लॉट'], area:['4 katha','4 कट्ठा'], place:['Laheriasarai, Darbhanga','लहेरियासराय, दरभंगा'], price:2200000, discount:15, role:'owner', thana:40, khata:201, khesra:967},
+  {id:'PB-1025', pin:'842001', visited:5, img:'shop', lat:26.1209, lng:85.3647, type:'commercial', district:'muzaffarpur', title:['Shop plot on main road','मुख्य सड़क पर दुकान का प्लॉट'], area:['1,800 sq ft','1,800 वर्ग फ़ीट'], place:['Station Road, Muzaffarpur','स्टेशन रोड, मुज़फ़्फ़रपुर'], price:4230000, discount:30, role:'broker', thana:33, khata:310, khesra:2045},
+  {id:'PB-1026', pin:'824231', visited:11, img:'farm', lat:24.6961, lng:84.9869, type:'agricultural', district:'gaya', title:['Farm land with boring','बोरिंग वाली खेती की ज़मीन'], area:['20 katha','20 कट्ठा'], place:['Bodh Gaya, Gaya','बोधगया, गया'], price:1850000, discount:10, role:'owner', thana:12, khata:88, khesra:455},
+  {id:'PB-1028', pin:'853201', visited:8, img:'rice', lat:25.388, lng:86.932, type:'agricultural', district:'bhagalpur', title:['Farm land','खेती की ज़मीन'], area:['45 decimal','45 डिसमिल'], place:['Bihpur, Bhagalpur','बिहपुर, भागलपुर'], price:967500, discount:25, role:'owner', thana:18, khata:57, khesra:333},
+  {id:'PB-1029', pin:'844101', visited:3, img:'godown', lat:25.6858, lng:85.2146, type:'industrial', district:'vaishali', title:['Land for godown','गोदाम के लिए ज़मीन'], area:['10 katha','10 कट्ठा'], place:['Hajipur, Vaishali','हाजीपुर, वैशाली'], price:7500000, discount:12, role:'broker', thana:26, khata:402, khesra:1876},
+  {id:'PB-1030', pin:'854330', visited:12, img:'pond', lat:25.8556, lng:87.539, type:'other', district:'purnia', title:['Pond with land','ज़मीन के साथ तालाब'], area:['40 katha','40 कट्ठा'], place:['Kasba, Purnia','कसबा, पूर्णिया'], price:1500000, discount:18, role:'owner', thana:9, khata:115, khesra:621}
 ];
 const start = Date.now();
 
@@ -205,7 +205,8 @@ function money(n){
   const cr = n >= 1e7, v = +(n / (cr ? 1e7 : 1e5)).toFixed(2);
   return '₹' + v.toLocaleString('en-IN') + ' ' + t(cr ? 'crore' : 'lakh');
 }
-const rate = p => '₹' + p.rate.toLocaleString('en-IN');
+// Market price before the discount, rounded to ₹10,000.
+const mrp = p => Math.round(p.price / (1 - p.discount / 100) / 1e4) * 1e4;
 
 const clearErrors = f => f.querySelectorAll('.err').forEach(e => { e.textContent = ''; e.closest('label').querySelector('[aria-invalid]')?.removeAttribute('aria-invalid'); });
 // Field validation with messages in the current language, shown under the field.

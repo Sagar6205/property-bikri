@@ -22,7 +22,7 @@
 <a class="skip" href="#listings" data-i18n="skip">Skip to properties</a>
 
 <header>
-  <div class="wrap topbar">
+  <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="#top">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
         <rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="var(--field-text)" stroke-width="3" stroke-dasharray="6 3"/>
@@ -31,29 +31,20 @@
       </svg>
       <span><b>Property Bikri</b><small data-i18n="tagline"></small></span>
     </a>
-    <div class="top-actions">
+    <ul class="links" id="links">
+      <li><a href="#top" aria-current="page" data-i18n="nav_home"></a></li>
+      <li><a href="#listings" data-i18n="nav_props"></a></li>
+      <li><a href="#how" data-i18n="nav_how"></a></li>
+      <li><button type="button" data-open="sell" data-i18n="nav_sell"></button></li>
+      <li><a href="#faq" data-i18n="nav_help"></a></li>
+    </ul>
+    <div class="nav-actions">
       <button class="lang" type="button" id="langBtn" lang="hi">हिंदी</button>
-      <button class="btn btn-outline admin-btn" type="button" data-open="admin"><i class="ph-bold ph-user-gear" aria-hidden="true"></i><span data-i18n="admin_login"></span></button>
-      <button class="btn btn-green buyer-btn" type="button" id="buyerBtn" data-open="auth"><i class="ph-bold ph-user" aria-hidden="true"></i><span data-i18n="buyer_login"></span></button>
-      <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">
+      <button class="btn btn-green login" type="button" id="buyerBtn" data-open="auth"><span data-i18n="login"></span></button>
+      <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="links">
         <span class="sr-only" data-i18n="menu">Menu</span>
         <i class="ph-bold ph-list" aria-hidden="true"></i>
       </button>
-    </div>
-  </div>
-  <nav class="navbar" id="mainNav" aria-label="Main">
-    <div class="wrap navbar-in">
-      <ul class="links">
-        <li><a href="#top" aria-current="page" data-i18n="nav_home"></a></li>
-        <li class="dd">
-          <button type="button" id="typesBtn" aria-expanded="false" aria-controls="typesMenu"><span data-i18n="nav_types"></span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
-          <ul class="dd-menu" id="typesMenu" hidden></ul>
-        </li>
-        <li><a href="#how" data-i18n="nav_how"></a></li>
-        <li class="m-only"><button type="button" data-open="admin" data-i18n="admin_login"></button></li>
-      </ul>
-      <!-- placeholder: replace with the real business WhatsApp number -->
-      <a class="wa-btn" href="https://wa.me/910000000000" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i><span data-i18n="wa_contact"></span></a>
     </div>
   </nav>
 </header>
@@ -377,51 +368,30 @@ const fullPlace = p => `${p.place[li()]}, ${BIHAR[li()]} ${p.pin}`;
 const gpsUrl = p => `https://www.google.com/maps?q=${p.lat},${p.lng}`;
 const listingUrl = p => location.origin + location.pathname + '#' + p.id;
 const enquiryUrl = p => `https://wa.me/${WA}?text=` + encodeURIComponent(t('enq_msg', {
-  id: p.id, title: p.title[li()], area: p.area[li()], place: fullPlace(p), rate: rate(p), unit: t('u_' + p.unit),
-  total: money(p.price), disc: p.discount, who: t('role_' + p.role), owner: p.owner[li()], url: listingUrl(p)
+  id: p.id, title: p.title[li()], area: p.area[li()], place: fullPlace(p),
+  total: money(p.price), mrp: money(mrp(p)), disc: p.discount, who: t('role_' + p.role), url: listingUrl(p)
 }));
 
 // ---- Clicks
 document.addEventListener('click', e => {
   const el = e.target.closest('button, a');
-  if (!e.target.closest('.dd')) closeTypes();
   if (!el) { if (e.target.tagName === 'DIALOG') e.target.close(); return; } // click on backdrop
   const open = el.dataset.open;
   if (open === 'auth') openAuth();
-  if (open === 'admin') openAuth('admin');
   if (open === 'sell') openSell();
   if (el.hasAttribute('data-close')) el.closest('dialog').close();
   if (el.dataset.id) openQuick(el.dataset.id);
   if (el.dataset.docs) openDocs(el.dataset.docs);
-  if (el.dataset.type) setType(el.dataset.type);
   if (el.id === 'clearBtn') { Object.assign(state, {type:'all', district:'all'}); $('#sDistrict').value = 'all'; $('#sType').value = 'all'; refresh(); }
-  if (el.id === 'typesBtn') toggleTypes();
-  if (el.closest('#mainNav') && el.id !== 'typesBtn') closeMenu();
+  if (el.closest('#links')) closeMenu();
 });
 
-// ---- Header: phone menu and property types dropdown
+// ---- Header: phone menu
 $('#menuBtn').addEventListener('click', () => {
-  const open = $('#mainNav').classList.toggle('open');
+  const open = $('.nav').classList.toggle('open');
   $('#menuBtn').setAttribute('aria-expanded', String(open));
 });
-function closeMenu(){ $('#mainNav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
-function toggleTypes(){
-  const open = $('#typesMenu').hidden;
-  $('#typesMenu').hidden = !open; $('#typesBtn').setAttribute('aria-expanded', String(open));
-}
-function closeTypes(){ $('#typesMenu').hidden = true; $('#typesBtn').setAttribute('aria-expanded', 'false'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTypes(); });
-function renderTypes(){
-  $('#typesMenu').innerHTML = ['all', ...TYPES].map(k => {
-    const n = k === 'all' ? DATA.length : DATA.filter(p => p.type === k).length;
-    return `<li><button type="button" data-type="${k}" aria-current="${state.type === k}">${esc(t('t_' + k))}<small>${n}</small></button></li>`;
-  }).join('');
-}
-function setType(k){
-  state.type = k; $('#sType').value = k; closeTypes();
-  refresh();
-  $('#listings').scrollIntoView();
-}
+function closeMenu(){ $('.nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
 
 // ---- Selects
 function fillSelect(sel, first, entries){
@@ -454,9 +424,9 @@ function renderTable(){
       <td class="id">${p.id}</td>
       <td class="prop"><span class="m-id">${p.id}</span><b>${esc(p.title[li()])} <i class="ph-bold ph-seal-check v-seal" role="img" aria-label="${esc(t('verified_label'))}" title="${esc(t('verified_label'))}"></i></b><span>${esc(p.area[li()])}</span></td>
       <td class="loc"><span class="addr"><i class="ph-bold ph-map-pin-line" aria-hidden="true"></i><span>${esc(fullPlace(p))}</span></span><a class="gps-link" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a></td>
-      <td class="owner"><b>${esc(p.owner[li()])}</b><small class="role role-${p.role}">${esc(t('role_' + p.role))}</small></td>
+      <td class="owner"><span class="role role-${p.role}">${esc(t('role_' + p.role))}</span></td>
       <td class="docs-c"><button type="button" class="btn btn-line btn-sm" data-docs="${p.id}"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>${esc(t('docs_btn'))}</button></td>
-      <td class="price"><strong>${rate(p)}</strong><small>${esc(t('u_' + p.unit))}</small><small class="tot">${esc(t('total', {amt: money(p.price)}))}</small></td>
+      <td class="price"><s><span class="sr-only">${esc(t('mkt_price'))} </span>${money(mrp(p))}</s><strong>${money(p.price)}</strong></td>
       <td class="disc"><span class="disc-badge" title="${esc(t('below_market', {n: p.discount}))}"><i class="ph-bold ph-tag" aria-hidden="true"></i>${p.discount}%<span class="sr-only">, ${esc(t('below_market', {n: p.discount}))}</span></span></td>
       <td class="act">
         <button type="button" class="btn btn-open" data-id="${p.id}">${esc(t('open'))}</button>
@@ -464,7 +434,7 @@ function renderTable(){
       </td>
     </tr>`).join('');
 }
-function refresh(){ renderTypes(); renderTable(); renderMap(true); }
+function refresh(){ renderTable(); renderMap(true); }
 
 $('#search').addEventListener('submit', e => {
   e.preventDefault();
@@ -502,8 +472,8 @@ function openQuick(id){
   $('#qvTitle').textContent = `${p.title[li()]}, ${p.area[li()]}`;
   $('#qvSub').textContent = `${p.id}, ${fullPlace(p)}`;
   const facts = [
-    [t('th_price'), `${rate(p)} ${t('u_' + p.unit)}`], [t('total', {amt: ''}).trim(), money(p.price)],
-    [t('th_discount'), t('below_market', {n: p.discount})], [t('role_' + p.role), p.owner[li()]],
+    [t('th_price'), money(p.price)], [t('mkt_price'), money(mrp(p))],
+    [t('th_discount'), t('below_market', {n: p.discount})], [t('th_owner'), t('role_' + p.role)],
     [t('f_khata'), p.khata], [t('f_khesra'), p.khesra]
   ];
   $('#qvFacts').innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
@@ -608,7 +578,7 @@ async function drawDoc(p, d, n, total){
   x.fillStyle = muted; font(400, 22); x.fillText(t(d.p), M, 204, tw - 160);
 
   const rows = [[t('f_district'), DISTRICTS[p.district][li()]], [t('f_thana'), p.thana], [t('f_mauza'), p.place[li()].split(',')[0]],
-    [t('f_khata'), p.khata], [t('f_khesra'), p.khesra], [t('f_area'), p.area[li()]], [t('doc_seller'), `${p.owner[li()]} (${t('role_' + p.role)})`]];
+    [t('f_khata'), p.khata], [t('f_khesra'), p.khesra], [t('f_area'), p.area[li()]], [t('th_owner'), t('role_' + p.role)]];
   const top = 236, rh = 46;
   rows.forEach(([k, v], i) => {
     const ry = top + i * rh;
@@ -758,7 +728,7 @@ function popupHtml(p){
   return `<div class="pop"><img src="${IMG[p.img]}" alt="">
     <strong>${esc(p.title[li()])}, ${esc(p.area[li()])}</strong>
     <span>${p.id}, ${esc(p.place[li()])}</span>
-    <span>${rate(p)} ${esc(t('u_' + p.unit))}, ${p.discount}% ${esc(t('th_discount').toLowerCase())}</span>
+    <span><s>${money(mrp(p))}</s> <b>${money(p.price)}</b>, ${p.discount}% ${esc(t('th_discount').toLowerCase())}</span>
     <button type="button" class="btn btn-open" data-id="${p.id}">${esc(t('open'))}</button></div>`;
 }
 function renderMap(fit){
@@ -804,7 +774,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   $('#langBtn').textContent = t('lang_btn'); $('#langBtn').lang = lang === 'en' ? 'hi' : 'en';
-  $('#buyerBtn span').textContent = t(loggedIn ? 'account' : 'buyer_login');
+  $('#buyerBtn span').textContent = t(loggedIn ? 'account' : 'login');
   fillSelects(); refresh(); renderFeed(); renderDots();
 }
 
