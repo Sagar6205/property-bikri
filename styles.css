@@ -124,11 +124,12 @@ td.prop b{display:block;font-weight:700;color:var(--field-text);line-height:1.3}
 td.prop > span:not(.m-id){display:block;font-size:.88rem;color:var(--muted)}
 .v-seal{color:var(--field);font-size:1rem;vertical-align:-2px}
 td.loc{color:var(--field-text);font-weight:600;line-height:1.35}
-td.loc i{display:none}
+td.loc .addr{display:block}
+td.loc .addr i{display:none}
 td.owner b{display:block;line-height:1.3}
 .role{display:inline-block;margin-top:2px;font-size:.78rem;font-weight:700;padding:0 8px;border-radius:4px;background:var(--surface-2);color:var(--muted)}
 .role-owner{background:var(--field-soft);color:var(--field-text)}
-.gps-link{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--field-text);text-underline-offset:3px;white-space:nowrap}
+.gps-link{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:.88rem;font-weight:700;color:var(--field-text);text-underline-offset:3px;white-space:nowrap}
 .gps-link i{color:#16A34A;font-size:1.15rem}
 td.price strong{display:block;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 td.price small{display:block;font-size:.8rem;color:var(--muted);line-height:1.3}
@@ -332,24 +333,24 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
   table,tbody{display:block}
   thead{display:none}
   tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;padding:12px;background:var(--surface-2)}
-  tr{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"prop disc" "loc loc" "owner price" "gps docs" "act act";gap:8px 12px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  tr{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"prop disc" "loc loc" "owner price" "docs docs" "act act";gap:8px 12px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
   tbody tr:hover{background:var(--surface)}
   td{display:block;padding:0;border:0;text-align:left;min-width:0}
   td.id{display:none}
   .m-id{display:block;font-size:.78rem;font-weight:700;color:var(--muted)}
   td.prop{grid-area:prop}
   td.disc{grid-area:disc;justify-self:end;align-self:start}
-  td.loc{grid-area:loc;display:flex;gap:6px;align-items:flex-start;font-size:.9rem;font-weight:500;color:var(--muted)}
-  td.loc i{display:inline;color:var(--field-text);margin-top:3px}
+  td.loc{grid-area:loc;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:flex-start;justify-content:space-between;font-size:.9rem;font-weight:500;color:var(--muted)}
+  td.loc .addr{display:flex;gap:6px;flex:1 1 180px}
+  td.loc .addr i{display:inline;color:var(--field-text);margin-top:3px}
+  td.loc .gps-link{margin-top:0}
   td.owner{grid-area:owner}
   td.owner b{font-size:.95rem}
   td.price{grid-area:price;text-align:right}
   td.price small{display:inline}
   td.price .tot{display:block}
-  td.gps{grid-area:gps}
   td.docs-c{grid-area:docs}
-  .gps-link,td.docs-c .btn{display:flex;justify-content:center;width:100%;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--field-text);text-decoration:none;font-size:.9rem}
-  .gps-link:hover{background:var(--field-soft)}
+  td.docs-c .btn{display:flex;justify-content:center;width:100%;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--field-text);text-decoration:none;font-size:.9rem}
   td.act{grid-area:act;display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
   td.act .btn + .btn{margin-top:0}
   td.act .btn{height:44px;font-size:.95rem}

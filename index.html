@@ -132,7 +132,6 @@
             <th data-i18n="th_property"></th>
             <th data-i18n="th_location"></th>
             <th data-i18n="th_owner"></th>
-            <th data-i18n="th_gps"></th>
             <th data-i18n="th_docs"></th>
             <th data-i18n="th_price"></th>
             <th data-i18n="th_discount"></th>
@@ -447,16 +446,15 @@ function renderTable(){
   const list = getList();
   $('#count').textContent = list.length === 1 ? t('count_one') : t('count_many', {n: list.length});
   if (!list.length){
-    $('#rows').innerHTML = `<tr><td colspan="9" class="empty">${esc(t('empty'))}<br><button type="button" class="btn btn-line" id="clearBtn">${esc(t('clear'))}</button></td></tr>`;
+    $('#rows').innerHTML = `<tr><td colspan="8" class="empty">${esc(t('empty'))}<br><button type="button" class="btn btn-line" id="clearBtn">${esc(t('clear'))}</button></td></tr>`;
     return;
   }
   $('#rows').innerHTML = list.map(p => `
     <tr>
       <td class="id">${p.id}</td>
       <td class="prop"><span class="m-id">${p.id}</span><b>${esc(p.title[li()])} <i class="ph-bold ph-seal-check v-seal" role="img" aria-label="${esc(t('verified_label'))}" title="${esc(t('verified_label'))}"></i></b><span>${esc(p.area[li()])}</span></td>
-      <td class="loc"><i class="ph-bold ph-map-pin-line" aria-hidden="true"></i><span>${esc(fullPlace(p))}</span></td>
+      <td class="loc"><span class="addr"><i class="ph-bold ph-map-pin-line" aria-hidden="true"></i><span>${esc(fullPlace(p))}</span></span><a class="gps-link" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a></td>
       <td class="owner"><b>${esc(p.owner[li()])}</b><small class="role role-${p.role}">${esc(t('role_' + p.role))}</small></td>
-      <td class="gps"><a class="gps-link" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a></td>
       <td class="docs-c"><button type="button" class="btn btn-line btn-sm" data-docs="${p.id}"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>${esc(t('docs_btn'))}</button></td>
       <td class="price"><strong>${rate(p)}</strong><small>${esc(t('u_' + p.unit))}</small><small class="tot">${esc(t('total', {amt: money(p.price)}))}</small></td>
       <td class="disc"><span class="disc-badge" title="${esc(t('below_market', {n: p.discount}))}"><i class="ph-bold ph-tag" aria-hidden="true"></i>${p.discount}%<span class="sr-only">, ${esc(t('below_market', {n: p.discount}))}</span></span></td>
