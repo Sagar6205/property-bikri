@@ -15,6 +15,7 @@ const T = {
     view_gps:'View GPS', docs_btn:'View PDF', open:'Open',
     below_market:'{n}% below market price',
     per_page:'Rows per page', pg_info:'Showing {a} to {b} of {n}', pg_prev:'Previous page', pg_next:'Next page', pg_n:'Page {n}',
+    sold_tag:'Sold', sold_note:'This property is sold. See other properties below.',
     count_one:'1 property', count_many:'{n} properties', empty:'No property matches this search.', clear:'Show all properties',
    
     verified_label:'Verified by Property Bikri team', lakh:'lakh', crore:'crore', lakh_s:'L', crore_s:'Cr',
@@ -93,6 +94,7 @@ const T = {
     view_gps:'GPS देखें', docs_btn:'PDF देखें', open:'खोलें',
     below_market:'बाज़ार भाव से {n}% कम',
     per_page:'हर पेज पर', pg_info:'{n} में से {a} से {b}', pg_prev:'पिछला पेज', pg_next:'अगला पेज', pg_n:'पेज {n}',
+    sold_tag:'बिक गई', sold_note:'यह प्रॉपर्टी बिक चुकी है। नीचे दूसरी प्रॉपर्टी देखें।',
     count_one:'1 प्रॉपर्टी', count_many:'{n} प्रॉपर्टी', empty:'इस खोज से कोई प्रॉपर्टी नहीं मिली।', clear:'सभी प्रॉपर्टी दिखाएँ',
    
     verified_label:'प्रॉपर्टी बिक्री टीम द्वारा सत्यापित', lakh:'लाख', crore:'करोड़', lakh_s:'लाख', crore_s:'करोड़',
@@ -182,10 +184,10 @@ const DATA = [
   {id:'PB-1001', pin:'801503', visited:6, img:'plot', lat:25.6337, lng:85.0469, type:'residential', district:'patna', title:['Residential plot','आवासीय प्लॉट'], area:['2,400 sq ft','2,400 वर्ग फ़ीट'], place:['Danapur, Patna','दानापुर, पटना'], price:2400000, discount:50, owner:['Sunil Kumar','सुनील कुमार'], thana:21, khata:145, khesra:812},
   {id:'PB-1024', pin:'800020', visited:4, img:'house', lat:25.5946, lng:85.164, type:'residential', district:'patna', title:['House with 2 rooms','2 कमरों वाला मकान'], area:['3,403 sq ft','3,403 वर्ग फ़ीट'], place:['Kankarbagh, Patna','कंकड़बाग, पटना'], price:2800000, discount:20, owner:['Rakesh Sinha','राकेश सिन्हा'], thana:7, khata:62, khesra:1290},
   {id:'PB-1027', pin:'846001', visited:9, img:'plot', lat:26.121, lng:85.8962, type:'residential', district:'darbhanga', title:['Residential plot','आवासीय प्लॉट'], area:['5,445 sq ft','5,445 वर्ग फ़ीट'], place:['Laheriasarai, Darbhanga','लहेरियासराय, दरभंगा'], price:2200000, discount:15, owner:['Meena Devi','मीना देवी'], thana:40, khata:201, khesra:967},
-  {id:'PB-1025', pin:'842001', visited:5, img:'shop', lat:26.1209, lng:85.3647, type:'commercial', district:'muzaffarpur', title:['Shop plot on main road','मुख्य सड़क पर दुकान का प्लॉट'], area:['1,800 sq ft','1,800 वर्ग फ़ीट'], place:['Station Road, Muzaffarpur','स्टेशन रोड, मुज़फ़्फ़रपुर'], price:4230000, discount:30, owner:['Mohd. Arif','मो. आरिफ़'], thana:33, khata:310, khesra:2045},
+  {id:'PB-1025', sold:true, pin:'842001', visited:5, img:'shop', lat:26.1209, lng:85.3647, type:'commercial', district:'muzaffarpur', title:['Shop plot on main road','मुख्य सड़क पर दुकान का प्लॉट'], area:['1,800 sq ft','1,800 वर्ग फ़ीट'], place:['Station Road, Muzaffarpur','स्टेशन रोड, मुज़फ़्फ़रपुर'], price:4230000, discount:30, owner:['Mohd. Arif','मो. आरिफ़'], thana:33, khata:310, khesra:2045},
   {id:'PB-1026', pin:'824231', visited:11, img:'farm', lat:24.6961, lng:84.9869, type:'agricultural', district:'gaya', title:['Farm land with boring','बोरिंग वाली खेती की ज़मीन'], area:['27,225 sq ft','27,225 वर्ग फ़ीट'], place:['Bodh Gaya, Gaya','बोधगया, गया'], price:1850000, discount:10, owner:['Ramesh Yadav','रमेश यादव'], thana:12, khata:88, khesra:455},
   {id:'PB-1028', pin:'853201', visited:8, img:'rice', lat:25.388, lng:86.932, type:'agricultural', district:'bhagalpur', title:['Farm land','खेती की ज़मीन'], area:['19,602 sq ft','19,602 वर्ग फ़ीट'], place:['Bihpur, Bhagalpur','बिहपुर, भागलपुर'], price:967500, discount:25, owner:['Pooja Kumari','पूजा कुमारी'], thana:18, khata:57, khesra:333},
-  {id:'PB-1029', pin:'844101', visited:3, img:'godown', lat:25.6858, lng:85.2146, type:'industrial', district:'vaishali', title:['Land for godown','गोदाम के लिए ज़मीन'], area:['13,612 sq ft','13,612 वर्ग फ़ीट'], place:['Hajipur, Vaishali','हाजीपुर, वैशाली'], price:7500000, discount:12, owner:['Vikash Singh','विकास सिंह'], thana:26, khata:402, khesra:1876},
+  {id:'PB-1029', sold:true, pin:'844101', visited:3, img:'godown', lat:25.6858, lng:85.2146, type:'industrial', district:'vaishali', title:['Land for godown','गोदाम के लिए ज़मीन'], area:['13,612 sq ft','13,612 वर्ग फ़ीट'], place:['Hajipur, Vaishali','हाजीपुर, वैशाली'], price:7500000, discount:12, owner:['Vikash Singh','विकास सिंह'], thana:26, khata:402, khesra:1876},
   {id:'PB-1030', pin:'854330', visited:12, img:'pond', lat:25.8556, lng:87.539, type:'other', district:'purnia', title:['Pond with land','ज़मीन के साथ तालाब'], area:['54,450 sq ft','54,450 वर्ग फ़ीट'], place:['Kasba, Purnia','कसबा, पूर्णिया'], price:1500000, discount:18, owner:['Nasir Ansari','नासिर अंसारी'], thana:9, khata:115, khesra:621}
 ];
 const start = Date.now();

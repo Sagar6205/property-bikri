@@ -414,7 +414,7 @@ function fillSelects(){
 // ---- Listings table
 // Typed search matches ID, title, area, place, district or PIN in either language.
 const matchesQ = p => !state.q || [p.id, p.pin, ...p.title, ...p.area, ...p.place, ...DISTRICTS[p.district]].join(' ').toLowerCase().includes(state.q);
-const getList = () => DATA.filter(p => (state.type === 'all' || p.type === state.type) && (state.district === 'all' || p.district === state.district) && matchesQ(p));
+const getList = () => DATA.filter(p => (state.type === 'all' || p.type === state.type) && (state.district === 'all' || p.district === state.district) && matchesQ(p)).sort((a, b) => !!a.sold - !!b.sold);
 function renderTable(){
   const list = getList();
   $('#count').textContent = list.length === 1 ? t('count_one') : t('count_many', {n: list.length});
@@ -428,9 +428,9 @@ function renderTable(){
   const from = (state.page - 1) * state.per;
   renderPager(list.length, from, pages);
   $('#rows').innerHTML = list.slice(from, from + state.per).map(p => `
-    <tr>
+    <tr${p.sold ? ' class="sold"' : ''}>
       <td class="id">${p.id}</td>
-      <td class="prop"><span class="m-id">${p.id}</span><b>${esc(p.title[li()])} <i class="ph-bold ph-seal-check v-seal" role="img" aria-label="${esc(t('verified_label'))}" title="${esc(t('verified_label'))}"></i></b><span>${esc(p.area[li()])}</span></td>
+      <td class="prop"><span class="m-id">${p.id}</span>${p.sold ? `<span class="sold-tag">${esc(t('sold_tag'))}</span>` : ''}<b>${esc(p.title[li()])} <i class="ph-bold ph-seal-check v-seal" role="img" aria-label="${esc(t('verified_label'))}" title="${esc(t('verified_label'))}"></i></b><span>${esc(p.area[li()])}</span></td>
       <td class="loc"><span class="addr"><i class="ph-bold ph-map-pin-line" aria-hidden="true"></i><span>${esc(fullPlace(p))}</span></span><a class="gps-link" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a></td>
       <td class="owner" data-label="${esc(t('th_owner'))}">${esc(p.owner[li()])}</td>
       <td class="docs-c"><button type="button" class="btn btn-line btn-sm" data-docs="${p.id}"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>${esc(t('docs_btn'))}</button></td>
@@ -438,7 +438,8 @@ function renderTable(){
       <td class="disc"><span class="disc-badge" title="${esc(t('below_market', {n: p.discount}))}"><i class="ph-bold ph-tag" aria-hidden="true"></i>${p.discount}%<span class="sr-only">, ${esc(t('below_market', {n: p.discount}))}</span></span></td>
       <td class="act">
         <button type="button" class="btn btn-open" data-id="${p.id}">${esc(t('open'))}</button>
-        <a class="btn btn-wa" href="${enquiryUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i>${esc(t('enquire'))}</a>
+        ${p.sold ? `<span class="btn btn-sold"><i class="ph-bold ph-handshake" aria-hidden="true"></i>${esc(t('sold_tag'))}</span>`
+          : `<a class="btn btn-wa" href="${enquiryUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i>${esc(t('enquire'))}</a>`}
       </td>
     </tr>`).join('');
 }
@@ -494,7 +495,7 @@ function openQuick(id){
   $('#qvPhoto').innerHTML = geoStamp(p);
   const m = $('#qvPhoto .geo-map');
   m.style.setProperty('--px', m.dataset.px); m.style.setProperty('--py', m.dataset.py);
-  $('#qvTitle').textContent = `${p.title[li()]}, ${p.area[li()]}`;
+  $('#qvTitle').textContent = `${p.title[li()]}, ${p.area[li()]}` + (p.sold ? ` (${t('sold_tag')})` : '');
   $('#qvSub').textContent = `${p.id}, ${fullPlace(p)}`;
   const facts = [
     [t('th_price'), money(p.price)], [t('mkt_price'), money(mrp(p))],
@@ -502,8 +503,8 @@ function openQuick(id){
     [t('f_khata'), p.khata], [t('f_khesra'), p.khesra]
   ];
   $('#qvFacts').innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('#qvActs').innerHTML = `
-    <a class="btn btn-wa" href="${enquiryUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i>${esc(t('enquire'))}</a>
+  $('#qvActs').innerHTML = (p.sold ? `<p class="sold-note"><i class="ph-bold ph-handshake" aria-hidden="true"></i>${esc(t('sold_note'))}</p>`
+    : `<a class="btn btn-wa" href="${enquiryUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i>${esc(t('enquire'))}</a>`) + `
     <button type="button" class="btn btn-line" data-docs="${p.id}"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>${esc(t('docs_btn'))}</button>
     <a class="btn btn-line" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a>
     <a class="btn btn-line" href="tel:+910000000000"><i class="ph-bold ph-phone" aria-hidden="true"></i>${esc(t('call_us'))}</a>`;
@@ -752,7 +753,7 @@ function shortMoney(n){
 function popupHtml(p){
   return `<div class="pop"><img src="${IMG[p.img]}" alt="">
     <strong>${esc(p.title[li()])}, ${esc(p.area[li()])}</strong>
-    <span>${p.id}, ${esc(p.place[li()])}</span>
+    <span>${p.id}, ${esc(p.place[li()])}${p.sold ? `, <b class="sold-txt">${esc(t('sold_tag'))}</b>` : ''}</span>
     <span><s>${money(mrp(p))}</s> <b>${money(p.price)}</b>, ${p.discount}% ${esc(t('th_discount').toLowerCase())}</span>
     <button type="button" class="btn btn-open" data-id="${p.id}">${esc(t('open'))}</button></div>`;
 }
@@ -761,7 +762,7 @@ function renderMap(fit){
   pins.clearLayers();
   const list = getList();
   list.forEach(p => {
-    L.marker([p.lat, p.lng], {icon: L.divIcon({className:'', html:`<span class="pin">${shortMoney(p.price)}</span>`, iconSize:null, popupAnchor:[0,-36]}), title: `${p.id}, ${p.place[li()]}`})
+    L.marker([p.lat, p.lng], {icon: L.divIcon({className:'', html:p.sold ? `<span class="pin pin-sold">${esc(t('sold_tag'))}</span>` : `<span class="pin">${shortMoney(p.price)}</span>`, iconSize:null, popupAnchor:[0,-36]}), title: `${p.id}, ${p.place[li()]}`})
       .bindPopup(() => popupHtml(p), {minWidth:220, maxWidth:220}).addTo(pins);
   });
   if (fit && list.length) map.fitBounds(list.map(p => [p.lat, p.lng]), {padding:[50, 50], maxZoom:11});
