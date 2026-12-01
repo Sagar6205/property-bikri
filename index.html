@@ -96,6 +96,7 @@
     </section>
 
     <form class="search" id="search" role="search">
+      <label class="field q"><span><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><span data-i18n="s_q"></span></span><input id="sQ" type="search" autocomplete="off" enterkeyhint="search"></label>
       <label class="field"><span><i class="ph-bold ph-map-pin" aria-hidden="true"></i><span data-i18n="s_location"></span></span><select id="sDistrict"></select></label>
       <label class="field"><span><i class="ph-bold ph-squares-four" aria-hidden="true"></i><span data-i18n="s_type"></span></span><select id="sType"></select></label>
       <button class="btn btn-green" type="submit"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><span data-i18n="s_btn"></span></button>
@@ -362,7 +363,7 @@
 // placeholder: business WhatsApp number for enquiries; replace with the real one.
 const WA = '910000000000';
 const BIHAR = ['Bihar', 'बिहार'];
-const state = { type:'all', district:'all' };
+const state = { type:'all', district:'all', q:'' };
 const byId = id => DATA.find(x => x.id === id);
 const fullPlace = p => `${p.place[li()]}, ${BIHAR[li()]} ${p.pin}`;
 const gpsUrl = p => `https://www.google.com/maps?q=${p.lat},${p.lng}`;
@@ -382,7 +383,7 @@ document.addEventListener('click', e => {
   if (el.hasAttribute('data-close')) el.closest('dialog').close();
   if (el.dataset.id) openQuick(el.dataset.id);
   if (el.dataset.docs) openDocs(el.dataset.docs);
-  if (el.id === 'clearBtn') { Object.assign(state, {type:'all', district:'all'}); $('#sDistrict').value = 'all'; $('#sType').value = 'all'; refresh(); }
+  if (el.id === 'clearBtn') { Object.assign(state, {type:'all', district:'all', q:''}); $('#sQ').value = ''; $('#sDistrict').value = 'all'; $('#sType').value = 'all'; refresh(); }
   if (el.closest('#links')) closeMenu();
 });
 
@@ -411,7 +412,9 @@ function fillSelects(){
 }
 
 // ---- Listings table
-const getList = () => DATA.filter(p => (state.type === 'all' || p.type === state.type) && (state.district === 'all' || p.district === state.district));
+// Typed search matches ID, title, area, place, district or PIN in either language.
+const matchesQ = p => !state.q || [p.id, p.pin, ...p.title, ...p.area, ...p.place, ...DISTRICTS[p.district]].join(' ').toLowerCase().includes(state.q);
+const getList = () => DATA.filter(p => (state.type === 'all' || p.type === state.type) && (state.district === 'all' || p.district === state.district) && matchesQ(p));
 function renderTable(){
   const list = getList();
   $('#count').textContent = list.length === 1 ? t('count_one') : t('count_many', {n: list.length});
@@ -438,7 +441,7 @@ function refresh(){ renderTable(); renderMap(true); }
 
 $('#search').addEventListener('submit', e => {
   e.preventDefault();
-  Object.assign(state, {district: $('#sDistrict').value, type: $('#sType').value});
+  Object.assign(state, {district: $('#sDistrict').value, type: $('#sType').value, q: $('#sQ').value.trim().toLowerCase()});
   refresh();
   $('#listings').scrollIntoView();
 });
@@ -773,6 +776,7 @@ setInterval(renderFeed, 30000);
 function applyLang(){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  $('#sQ').placeholder = t('s_q_ph');
   $('#langBtn').textContent = t('lang_btn'); $('#langBtn').lang = lang === 'en' ? 'hi' : 'en';
   $('#buyerBtn span').textContent = t(loggedIn ? 'account' : 'login');
   fillSelects(); refresh(); renderFeed(); renderDots();

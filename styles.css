@@ -82,7 +82,7 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 .h-dots button[aria-current="true"]{width:28px;border-radius:6px;background:#fff}
 
 /* Search bar: location + type */
-.search{max-width:900px;margin:22px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 10px 26px rgba(22,63,43,.1)}
+.search{max-width:1040px;margin:22px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 10px 26px rgba(22,63,43,.1)}
 .field > span{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted);margin:0 0 4px 2px}
 .field > span i{color:var(--field-text)}
 select,input{font:inherit;width:100%;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
@@ -376,7 +376,7 @@ dialog::backdrop{background:rgba(22,42,34,.55)}
   .h-dots{bottom:16px}
 
   .search{grid-template-columns:1fr 1fr;gap:10px;padding:12px;margin-top:14px}
-  .search .btn{grid-column:1 / -1}
+  .search .btn,.search .q{grid-column:1 / -1}
   .field > span{font-size:.8rem}
 
   #listings{padding-top:28px}
