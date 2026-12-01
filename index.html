@@ -123,6 +123,13 @@
           </tr></thead>
           <tbody id="rows"></tbody>
         </table>
+        <div class="pager" id="pager">
+          <label class="per"><span data-i18n="per_page"></span>
+            <select id="perPage"><option>10</option><option>25</option><option>50</option><option>100</option></select>
+          </label>
+          <span class="pg-info" id="pgInfo" aria-live="polite"></span>
+          <nav class="pg-nav" id="pgNav" aria-label="Pages"></nav>
+        </div>
       </div>
     </div>
   </section>
@@ -355,14 +362,14 @@
 // placeholder: business WhatsApp number for enquiries; replace with the real one.
 const WA = '910000000000';
 const BIHAR = ['Bihar', 'बिहार'];
-const state = { type:'all', district:'all', q:'' };
+const state = { type:'all', district:'all', q:'', page:1, per:10 };
 const byId = id => DATA.find(x => x.id === id);
 const fullPlace = p => `${p.place[li()]}, ${BIHAR[li()]} ${p.pin}`;
 const gpsUrl = p => `https://www.google.com/maps?q=${p.lat},${p.lng}`;
 const listingUrl = p => location.origin + location.pathname + '#' + p.id;
 const enquiryUrl = p => `https://wa.me/${WA}?text=` + encodeURIComponent(t('enq_msg', {
   id: p.id, title: p.title[li()], area: p.area[li()], place: fullPlace(p),
-  total: money(p.price), mrp: money(mrp(p)), disc: p.discount, who: t('role_' + p.role), url: listingUrl(p)
+  total: money(p.price), mrp: money(mrp(p)), disc: p.discount, who: p.owner[li()], url: listingUrl(p)
 }));
 
 // ---- Clicks
@@ -375,7 +382,8 @@ document.addEventListener('click', e => {
   if (el.hasAttribute('data-close')) el.closest('dialog').close();
   if (el.dataset.id) openQuick(el.dataset.id);
   if (el.dataset.docs) openDocs(el.dataset.docs);
-  if (el.id === 'clearBtn') { Object.assign(state, {type:'all', district:'all', q:''}); $('#sQ').value = ''; $('#sDistrict').value = 'all'; $('#sType').value = 'all'; refresh(); }
+  if (el.dataset.page) { state.page = +el.dataset.page; renderTable(); $('#listings').scrollIntoView(); }
+  if (el.id === 'clearBtn') { Object.assign(state, {type:'all', district:'all', q:'', page:1}); $('#sQ').value = ''; $('#sDistrict').value = 'all'; $('#sType').value = 'all'; refresh(); }
   if (el.closest('#links')) closeMenu();
 });
 
@@ -410,16 +418,21 @@ const getList = () => DATA.filter(p => (state.type === 'all' || p.type === state
 function renderTable(){
   const list = getList();
   $('#count').textContent = list.length === 1 ? t('count_one') : t('count_many', {n: list.length});
+  $('#pager').hidden = !list.length;
   if (!list.length){
     $('#rows').innerHTML = `<tr><td colspan="8" class="empty">${esc(t('empty'))}<br><button type="button" class="btn btn-line" id="clearBtn">${esc(t('clear'))}</button></td></tr>`;
     return;
   }
-  $('#rows').innerHTML = list.map(p => `
+  const pages = Math.ceil(list.length / state.per);
+  state.page = Math.min(Math.max(1, state.page), pages);
+  const from = (state.page - 1) * state.per;
+  renderPager(list.length, from, pages);
+  $('#rows').innerHTML = list.slice(from, from + state.per).map(p => `
     <tr>
       <td class="id">${p.id}</td>
       <td class="prop"><span class="m-id">${p.id}</span><b>${esc(p.title[li()])} <i class="ph-bold ph-seal-check v-seal" role="img" aria-label="${esc(t('verified_label'))}" title="${esc(t('verified_label'))}"></i></b><span>${esc(p.area[li()])}</span></td>
       <td class="loc"><span class="addr"><i class="ph-bold ph-map-pin-line" aria-hidden="true"></i><span>${esc(fullPlace(p))}</span></span><a class="gps-link" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a></td>
-      <td class="owner"><span class="role role-${p.role}">${esc(t('role_' + p.role))}</span></td>
+      <td class="owner" data-label="${esc(t('th_owner'))}">${esc(p.owner[li()])}</td>
       <td class="docs-c"><button type="button" class="btn btn-line btn-sm" data-docs="${p.id}"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>${esc(t('docs_btn'))}</button></td>
       <td class="price"><s><span class="sr-only">${esc(t('mkt_price'))} </span>${money(mrp(p))}</s><strong>${money(p.price)}</strong></td>
       <td class="disc"><span class="disc-badge" title="${esc(t('below_market', {n: p.discount}))}"><i class="ph-bold ph-tag" aria-hidden="true"></i>${p.discount}%<span class="sr-only">, ${esc(t('below_market', {n: p.discount}))}</span></span></td>
@@ -431,9 +444,26 @@ function renderTable(){
 }
 function refresh(){ renderTable(); renderMap(true); }
 
+// Page numbers to show: all when 7 or fewer, else first, last and the current page with its neighbours.
+function pageList(cur, total){
+  if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+  const keep = [...new Set([1, cur - 1, cur, cur + 1, total])].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+  return keep.flatMap((n, i) => i && n - keep[i - 1] > 1 ? ['gap', n] : [n]);
+}
+function renderPager(n, from, pages){
+  $('#pgInfo').textContent = t('pg_info', {a: from + 1, b: Math.min(from + state.per, n), n});
+  const btn = (pg, label, aria, extra = '') => `<button type="button" class="pg-btn" data-page="${pg}" aria-label="${esc(aria)}" ${extra}>${label}</button>`;
+  $('#pgNav').innerHTML =
+    btn(state.page - 1, '<i class="ph-bold ph-caret-left" aria-hidden="true"></i>', t('pg_prev'), state.page === 1 ? 'disabled' : '') +
+    pageList(state.page, pages).map(p => p === 'gap' ? '<span class="pg-gap" aria-hidden="true">…</span>'
+      : btn(p, p, t('pg_n', {n: p}), p === state.page ? 'aria-current="page"' : '')).join('') +
+    btn(state.page + 1, '<i class="ph-bold ph-caret-right" aria-hidden="true"></i>', t('pg_next'), state.page === pages ? 'disabled' : '');
+}
+$('#perPage').addEventListener('change', e => { state.per = +e.target.value; state.page = 1; renderTable(); });
+
 $('#search').addEventListener('submit', e => {
   e.preventDefault();
-  Object.assign(state, {district: $('#sDistrict').value, type: $('#sType').value, q: $('#sQ').value.trim().toLowerCase()});
+  Object.assign(state, {district: $('#sDistrict').value, type: $('#sType').value, q: $('#sQ').value.trim().toLowerCase(), page: 1});
   refresh();
   $('#listings').scrollIntoView();
 });
@@ -468,7 +498,7 @@ function openQuick(id){
   $('#qvSub').textContent = `${p.id}, ${fullPlace(p)}`;
   const facts = [
     [t('th_price'), money(p.price)], [t('mkt_price'), money(mrp(p))],
-    [t('th_discount'), t('below_market', {n: p.discount})], [t('th_owner'), t('role_' + p.role)],
+    [t('th_discount'), t('below_market', {n: p.discount})], [t('th_owner'), p.owner[li()]],
     [t('f_khata'), p.khata], [t('f_khesra'), p.khesra]
   ];
   $('#qvFacts').innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
@@ -573,7 +603,7 @@ async function drawDoc(p, d, n, total){
   x.fillStyle = muted; font(400, 22); x.fillText(t(d.p), M, 204, tw - 160);
 
   const rows = [[t('f_district'), DISTRICTS[p.district][li()]], [t('f_thana'), p.thana], [t('f_mauza'), p.place[li()].split(',')[0]],
-    [t('f_khata'), p.khata], [t('f_khesra'), p.khesra], [t('f_area'), p.area[li()]], [t('th_owner'), t('role_' + p.role)]];
+    [t('f_khata'), p.khata], [t('f_khesra'), p.khesra], [t('f_area'), p.area[li()]], [t('th_owner'), p.owner[li()]]];
   const top = 236, rh = 46;
   rows.forEach(([k, v], i) => {
     const ry = top + i * rh;
