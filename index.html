@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Property Bikri | Land auctions in Bihar</title>
-<meta name="description" content="Buy and sell land in Bihar through open online auction. Every paper checked by our in-house team.">
-<meta property="og:title" content="Property Bikri | Land auctions in Bihar">
-<meta property="og:description" content="Buy and sell land in Bihar through open online auction. Every paper checked by our in-house team.">
+<title>Property Bikri | Verified land for sale in Bihar</title>
+<meta name="description" content="Buy and sell land in Bihar. Every paper checked by our in-house team, with GPS site photos and verified documents.">
+<meta property="og:title" content="Property Bikri | Verified land for sale in Bihar">
+<meta property="og:description" content="Buy and sell land in Bihar. Every paper checked by our in-house team, with GPS site photos and verified documents.">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='10' width='28' height='22' rx='2' fill='none' stroke='%231F5A3D' stroke-width='3' stroke-dasharray='6 3'/%3E%3Cpath d='M20 4v20' stroke='%23163F2B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M20 5h10l-3 4 3 4H20z' fill='%23E8A317'/%3E%3C/svg%3E">
@@ -19,124 +19,124 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-<a class="skip" href="#auctions" data-i18n="skip">Skip to auctions</a>
+<a class="skip" href="#listings" data-i18n="skip">Skip to properties</a>
 
 <header>
-  <nav class="wrap nav" aria-label="Main">
+  <div class="wrap topbar">
     <a class="brand" href="#top">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
         <rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="var(--field-text)" stroke-width="3" stroke-dasharray="6 3"/>
         <path d="M20 4v20" stroke="var(--brand-text)" stroke-width="3" stroke-linecap="round"/>
         <path d="M20 5h10l-3 4 3 4H20z" fill="#E8A317"/>
       </svg>
-      <span><b>Property Bikri</b><small data-i18n="tagline">Online land auction, Bihar</small></span>
+      <span><b>Property Bikri</b><small data-i18n="tagline"></small></span>
     </a>
-    <ul class="links" id="links">
-      <li><a href="#top" aria-current="page" data-i18n="nav_home">Home</a></li>
-      <li><a href="#auctions" data-i18n="nav_auctions">Auctions</a></li>
-      <li><a href="#how" data-i18n="nav_how">How it works</a></li>
-      <li><button type="button" data-open="sell" data-i18n="nav_sell">Sell property</button></li>
-      <li><a href="#faq" data-i18n="nav_help">Help</a></li>
-    </ul>
-    <div class="nav-actions">
+    <div class="top-actions">
       <button class="lang" type="button" id="langBtn" lang="hi">हिंदी</button>
-      <button class="btn btn-green login" type="button" data-open="auth" data-i18n="login">Login / Register</button>
-      <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="links">
+      <button class="btn btn-outline admin-btn" type="button" data-open="admin"><i class="ph-bold ph-user-gear" aria-hidden="true"></i><span data-i18n="admin_login"></span></button>
+      <button class="btn btn-green buyer-btn" type="button" id="buyerBtn" data-open="auth"><i class="ph-bold ph-user" aria-hidden="true"></i><span data-i18n="buyer_login"></span></button>
+      <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">
         <span class="sr-only" data-i18n="menu">Menu</span>
         <i class="ph-bold ph-list" aria-hidden="true"></i>
       </button>
+    </div>
+  </div>
+  <nav class="navbar" id="mainNav" aria-label="Main">
+    <div class="wrap navbar-in">
+      <ul class="links">
+        <li><a href="#top" aria-current="page" data-i18n="nav_home"></a></li>
+        <li class="dd">
+          <button type="button" id="typesBtn" aria-expanded="false" aria-controls="typesMenu"><span data-i18n="nav_types"></span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
+          <ul class="dd-menu" id="typesMenu" hidden></ul>
+        </li>
+        <li><a href="#how" data-i18n="nav_how"></a></li>
+        <li class="m-only"><button type="button" data-open="admin" data-i18n="admin_login"></button></li>
+      </ul>
+      <!-- placeholder: replace with the real business WhatsApp number -->
+      <a class="wa-btn" href="https://wa.me/910000000000" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i><span data-i18n="wa_contact"></span></a>
     </div>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 data-i18n="hero_title">Buy and sell land in Bihar through open auction.</h1>
-        <p data-i18n="hero_sub">Our own team checks every paper before the auction and prepares the agreement after it. You just place your bid.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-haldi" href="#auctions" data-i18n="cta_find">Find an auction</a>
-          <button class="btn btn-outline-light" type="button" data-open="sell" data-i18n="nav_sell">Sell property</button>
+  <div class="wrap">
+    <section class="hero" aria-roledescription="carousel" aria-label="Property Bikri">
+      <div class="hero-track" id="heroTrack">
+        <div class="slide" role="group" aria-roledescription="slide">
+          <img class="slide-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Rice_fields_near_Darbhanga%2C_Bihar_2.jpg/1280px-Rice_fields_near_Darbhanga%2C_Bihar_2.jpg" alt="">
+          <svg class="slide-art" viewBox="0 0 400 260" aria-hidden="true">
+            <polygon points="30,176 290,122 392,190 112,252" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="4" stroke-dasharray="16 10" stroke-linejoin="round"/>
+            <g transform="translate(212,104)"><ellipse cx="0" cy="84" rx="18" ry="6" fill="rgba(0,0,0,.35)"/><path d="M0 82C0 82 -32 40 -32 14A32 32 0 0 1 32 14C32 40 0 82 0 82Z" fill="#E53935"/><circle cx="0" cy="14" r="12" fill="#fff"/></g>
+          </svg>
+          <div class="slide-text">
+            <h1><span data-i18n="s1_l1"></span><span class="hl" data-i18n="s1_l2"></span><span data-i18n="s1_l3"></span></h1>
+            <ul class="pills"><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s1_p1"></span></li><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s1_p2"></span></li><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s1_p3"></span></li></ul>
+            <button class="btn btn-haldi hero-cta" type="button" data-open="auth"><span data-i18n="s1_cta"></span><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide">
+          <img class="slide-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Corn_field_Balutola.jpg/1280px-Corn_field_Balutola.jpg" alt="" loading="lazy">
+          <svg class="slide-art" viewBox="0 0 400 260" aria-hidden="true">
+            <polygon points="60,190 270,140 380,200 150,250" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="4" stroke-dasharray="16 10" stroke-linejoin="round"/>
+            <g transform="translate(220,118)"><ellipse cx="0" cy="84" rx="18" ry="6" fill="rgba(0,0,0,.35)"/><path d="M0 82C0 82 -32 40 -32 14A32 32 0 0 1 32 14C32 40 0 82 0 82Z" fill="#E53935"/><circle cx="0" cy="14" r="12" fill="#fff"/></g>
+          </svg>
+          <div class="slide-text">
+            <h2><span data-i18n="s2_l1"></span><span class="hl" data-i18n="s2_l2"></span><span data-i18n="s2_l3"></span></h2>
+            <ul class="pills"><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s2_p1"></span></li><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s2_p2"></span></li><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s2_p3"></span></li></ul>
+            <button class="btn btn-haldi hero-cta" type="button" data-open="sell"><span data-i18n="s2_cta"></span><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide">
+          <img class="slide-img" src="https://images.unsplash.com/photo-1751779058043-9bdf3480182e?w=1400&q=70&auto=format&fit=crop" alt="" loading="lazy">
+          <svg class="slide-art" viewBox="0 0 400 260" aria-hidden="true">
+            <polygon points="40,170 300,130 390,200 100,248" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="4" stroke-dasharray="16 10" stroke-linejoin="round"/>
+            <g transform="translate(214,108)"><ellipse cx="0" cy="84" rx="18" ry="6" fill="rgba(0,0,0,.35)"/><path d="M0 82C0 82 -32 40 -32 14A32 32 0 0 1 32 14C32 40 0 82 0 82Z" fill="#E53935"/><circle cx="0" cy="14" r="12" fill="#fff"/></g>
+          </svg>
+          <div class="slide-text">
+            <h2><span data-i18n="s3_l1"></span><span class="hl" data-i18n="s3_l2"></span><span data-i18n="s3_l3"></span></h2>
+            <ul class="pills"><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s3_p1"></span></li><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s3_p2"></span></li><li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="s3_p3"></span></li></ul>
+            <a class="btn btn-haldi hero-cta" href="#listings"><span data-i18n="s3_cta"></span><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
       </div>
+      <button class="h-btn h-prev" type="button" id="hPrev"><i class="ph-bold ph-caret-left" aria-hidden="true"></i><span class="sr-only" data-i18n="prev_slide"></span></button>
+      <button class="h-btn h-next" type="button" id="hNext"><i class="ph-bold ph-caret-right" aria-hidden="true"></i><span class="sr-only" data-i18n="next_slide"></span></button>
+      <div class="h-dots" id="hDots"></div>
+    </section>
 
-      <article class="record" aria-label="Sample verified property record">
-        <div class="record-head">
-          <h2 data-i18n="rec_title">Property record</h2>
-          <span>PB-1024</span>
-        </div>
-        <dl>
-          <div><dt data-i18n="f_district">District</dt><dd data-i18n="rec_district">Patna</dd></div>
-          <div><dt data-i18n="f_mauza">Mauza</dt><dd data-i18n="rec_mauza">Kankarbagh</dd></div>
-          <div><dt data-i18n="f_thana">Thana no.</dt><dd>7</dd></div>
-          <div><dt data-i18n="f_khata">Khata no.</dt><dd>62</dd></div>
-          <div><dt data-i18n="f_khesra">Khesra no.</dt><dd>1290</dd></div>
-          <div><dt data-i18n="f_area">Area</dt><dd data-i18n="rec_area">2.5 katha</dd></div>
-        </dl>
-        <ul class="checks">
-          <li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="chk_owner">Ownership (khatiyan) checked</span></li>
-          <li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="chk_mutation">Mutation (dakhil-kharij) done</span></li>
-          <li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="chk_rent">Rent receipt (lagan) up to date</span></li>
-          <li><i class="ph-bold ph-check" aria-hidden="true"></i><span data-i18n="chk_site">Site visited by our team</span></li>
-        </ul>
-        <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true">
-          <defs><path id="ring" d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0"/></defs>
-          <circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3"/>
-          <circle cx="70" cy="70" r="41" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <text id="ringText" font-size="11" font-weight="700" fill="currentColor" font-family="Mukta,sans-serif"><textPath href="#ring" data-i18n="stamp_ring">PAPERS CHECKED ✦ PROPERTY BIKRI TEAM ✦</textPath></text>
-          <text x="70" y="68" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor" font-family="Baloo 2,sans-serif" data-i18n="stamp_mid">VERIFIED</text>
-          <text x="70" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Mukta,sans-serif" id="stampDate"></text>
-        </svg>
-      </article>
-    </div>
-  </section>
-
-  <div class="wrap">
     <form class="search" id="search" role="search">
-      <label class="field"><span data-i18n="s_district">District</span><select id="sDistrict"></select></label>
-      <label class="field"><span data-i18n="s_type">Property type</span><select id="sType"></select></label>
-      <label class="field"><span data-i18n="s_budget">Budget</span><select id="sBudget"></select></label>
-      <button class="btn btn-green" type="submit" data-i18n="s_btn">Search</button>
+      <label class="field"><span><i class="ph-bold ph-map-pin" aria-hidden="true"></i><span data-i18n="s_location"></span></span><select id="sDistrict"></select></label>
+      <label class="field"><span><i class="ph-bold ph-squares-four" aria-hidden="true"></i><span data-i18n="s_type"></span></span><select id="sType"></select></label>
+      <button class="btn btn-green" type="submit"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><span data-i18n="s_btn"></span></button>
     </form>
   </div>
 
-  <div class="marquee">
-    <div class="marquee-track">
-      <ul><li><i class="ph-bold ph-seal-check" aria-hidden="true"></i><span data-i18n="m1">Papers checked by our own team</span></li><li><i class="ph-bold ph-map-trifold" aria-hidden="true"></i><span data-i18n="m2">Site visit before every auction</span></li><li><i class="ph-bold ph-file-text" aria-hidden="true"></i><span data-i18n="m3">Agreement prepared by us</span></li><li><i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i><span data-i18n="m4">EMD refunded if you don't win</span></li><li><i class="ph-bold ph-phone-call" aria-hidden="true"></i><span data-i18n="m5">Help on call in Hindi</span></li><li><i class="ph-bold ph-device-mobile" aria-hidden="true"></i><span data-i18n="m6">Register with your mobile number</span></li></ul>
-      <ul aria-hidden="true"><li><i class="ph-bold ph-seal-check" aria-hidden="true"></i><span data-i18n="m1">Papers checked by our own team</span></li><li><i class="ph-bold ph-map-trifold" aria-hidden="true"></i><span data-i18n="m2">Site visit before every auction</span></li><li><i class="ph-bold ph-file-text" aria-hidden="true"></i><span data-i18n="m3">Agreement prepared by us</span></li><li><i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i><span data-i18n="m4">EMD refunded if you don't win</span></li><li><i class="ph-bold ph-phone-call" aria-hidden="true"></i><span data-i18n="m5">Help on call in Hindi</span></li><li><i class="ph-bold ph-device-mobile" aria-hidden="true"></i><span data-i18n="m6">Register with your mobile number</span></li></ul>
-    </div>
-  </div>
-
-  <section class="block" id="types">
+  <section class="block" id="listings">
     <div class="wrap">
-      <h2 data-i18n="types_title">Browse by property type</h2>
-      <div class="types" id="typeTiles"></div>
-    </div>
-  </section>
-
-  <section class="block" id="auctions">
-    <div class="wrap">
-      <h2 data-i18n="sec_auctions">Upcoming auctions</h2>
-      <p class="lede" data-i18n="sec_auctions_sub">Our team has checked the papers of every property below. Tap View to see the papers, price and dates.</p>
-      <div class="toolbar">
-        <div class="chips" id="chips" role="group" aria-label="Property type"></div>
+      <div class="list-head">
+        <div>
+          <h2 data-i18n="sec_list"></h2>
+          <p class="lede" data-i18n="sec_list_sub"></p>
+        </div>
         <span class="count" id="count" aria-live="polite"></span>
       </div>
       <div class="table-box">
         <div class="trust-bar">
           <i class="ph-bold ph-seal-check" aria-hidden="true"></i>
-          <div><b data-i18n="trust_h">Every listing here is verified by our own team</b><span data-i18n="trust_p"></span></div>
-          <a href="#checks" data-i18n="trust_link">See what we check</a>
+          <div><b data-i18n="trust_h"></b><span data-i18n="trust_p"></span></div>
+          <a href="#checks" data-i18n="trust_link"></a>
         </div>
         <table>
           <thead><tr>
-            <th data-i18n="th_id">Auction ID</th>
-            <th data-i18n="th_property">Property</th>
-            <th data-i18n="th_location">Location</th>
-            <th data-i18n="th_price">Price</th>
-            <th data-i18n="th_when">Starts in</th>
-            <th><span class="sr-only" data-i18n="th_action">Action</span></th>
+            <th data-i18n="th_id"></th>
+            <th data-i18n="th_property"></th>
+            <th data-i18n="th_location"></th>
+            <th data-i18n="th_owner"></th>
+            <th data-i18n="th_gps"></th>
+            <th data-i18n="th_docs"></th>
+            <th data-i18n="th_price"></th>
+            <th data-i18n="th_discount"></th>
+            <th data-i18n="th_open"></th>
           </tr></thead>
           <tbody id="rows"></tbody>
         </table>
@@ -144,15 +144,22 @@
     </div>
   </section>
 
+  <div class="marquee">
+    <div class="marquee-track">
+      <ul><li><i class="ph-bold ph-seal-check" aria-hidden="true"></i><span data-i18n="m1"></span></li><li><i class="ph-bold ph-map-trifold" aria-hidden="true"></i><span data-i18n="m2"></span></li><li><i class="ph-bold ph-file-text" aria-hidden="true"></i><span data-i18n="m3"></span></li><li><i class="ph-bold ph-tag" aria-hidden="true"></i><span data-i18n="m4"></span></li><li><i class="ph-bold ph-phone-call" aria-hidden="true"></i><span data-i18n="m5"></span></li><li><i class="ph-bold ph-device-mobile" aria-hidden="true"></i><span data-i18n="m6"></span></li></ul>
+      <ul aria-hidden="true"><li><i class="ph-bold ph-seal-check" aria-hidden="true"></i><span data-i18n="m1"></span></li><li><i class="ph-bold ph-map-trifold" aria-hidden="true"></i><span data-i18n="m2"></span></li><li><i class="ph-bold ph-file-text" aria-hidden="true"></i><span data-i18n="m3"></span></li><li><i class="ph-bold ph-tag" aria-hidden="true"></i><span data-i18n="m4"></span></li><li><i class="ph-bold ph-phone-call" aria-hidden="true"></i><span data-i18n="m5"></span></li><li><i class="ph-bold ph-device-mobile" aria-hidden="true"></i><span data-i18n="m6"></span></li></ul>
+    </div>
+  </div>
+
   <section class="block" id="map-section">
     <div class="wrap map-grid">
       <div>
-        <h2 data-i18n="map_title">Auctions on the map</h2>
-        <p class="lede" data-i18n="map_sub">Tap a pin to see the property. The map follows your search filters.</p>
-        <div id="map" role="region" aria-label="Map of auctions in Bihar"></div>
+        <h2 data-i18n="map_title"></h2>
+        <p class="lede" data-i18n="map_sub"></p>
+        <div id="map" role="region" aria-label="Map of properties in Bihar"></div>
       </div>
       <aside class="feed" aria-labelledby="feedTitle">
-        <h2 id="feedTitle" data-i18n="feed_title">Recent activity</h2>
+        <h2 id="feedTitle" data-i18n="feed_title"></h2>
         <ol id="feed"></ol>
       </aside>
     </div>
@@ -160,19 +167,19 @@
 
   <section class="block" id="services">
     <div class="wrap">
-      <h2 data-i18n="services_title">For sellers and buyers</h2>
+      <h2 data-i18n="services_title"></h2>
       <div class="services">
         <article class="svc svc-sell">
-          <h3 data-i18n="sell_h">Selling land?</h3>
+          <h3 data-i18n="sell_h"></h3>
           <p data-i18n="sell_p"></p>
-          <ul><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l1"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l2"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l3"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l4"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l5"></span></li></ul>
-          <button class="btn btn-haldi" type="button" data-open="sell" data-i18n="nav_sell">Sell property</button>
+          <ul><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l1"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l2"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l3"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="sell_l4"></span></li></ul>
+          <button class="btn btn-haldi" type="button" data-open="sell" data-i18n="nav_sell"></button>
         </article>
         <article class="svc svc-buy">
-          <h3 data-i18n="buy_h">Buying land?</h3>
+          <h3 data-i18n="buy_h"></h3>
           <p data-i18n="buy_p"></p>
-          <ul><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l1"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l2"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l3"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l4"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l5"></span></li></ul>
-          <a class="btn btn-green" href="#auctions" data-i18n="cta_find">Find an auction</a>
+          <ul><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l1"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l2"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l3"></span></li><li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span data-i18n="buy_l4"></span></li></ul>
+          <a class="btn btn-green" href="#listings" data-i18n="cta_find"></a>
         </article>
       </div>
     </div>
@@ -180,7 +187,7 @@
 
   <section class="block docs-band" id="checks">
     <div class="wrap">
-      <h2 data-i18n="docs_title">What our team checks before every auction</h2>
+      <h2 data-i18n="docs_title"></h2>
       <p class="lede" data-i18n="docs_sub"></p>
       <ul class="docs"><li><i class="ph-bold ph-scroll" aria-hidden="true"></i><div><b data-i18n="d1_h"></b><span data-i18n="d1_p"></span></div></li><li><i class="ph-bold ph-book-open-text" aria-hidden="true"></i><div><b data-i18n="d2_h"></b><span data-i18n="d2_p"></span></div></li><li><i class="ph-bold ph-swap" aria-hidden="true"></i><div><b data-i18n="d3_h"></b><span data-i18n="d3_p"></span></div></li><li><i class="ph-bold ph-certificate" aria-hidden="true"></i><div><b data-i18n="d4_h"></b><span data-i18n="d4_p"></span></div></li><li><i class="ph-bold ph-receipt" aria-hidden="true"></i><div><b data-i18n="d5_h"></b><span data-i18n="d5_p"></span></div></li><li><i class="ph-bold ph-scales" aria-hidden="true"></i><div><b data-i18n="d6_h"></b><span data-i18n="d6_p"></span></div></li><li><i class="ph-bold ph-ruler" aria-hidden="true"></i><div><b data-i18n="d7_h"></b><span data-i18n="d7_p"></span></div></li><li><i class="ph-bold ph-camera" aria-hidden="true"></i><div><b data-i18n="d8_h"></b><span data-i18n="d8_p"></span></div></li></ul>
     </div>
@@ -188,22 +195,22 @@
 
   <section class="block how" id="how">
     <div class="wrap">
-      <h2 data-i18n="how_title">How an auction works here</h2>
-      <p class="lede" data-i18n="how_sub">The paperwork is handled by our own team in Bihar. Buyers and sellers only do the parts marked for them.</p>
+      <h2 data-i18n="how_title"></h2>
+      <p class="lede" data-i18n="how_sub"></p>
       <ol class="steps">
-        <li><span class="who" data-i18n="who_seller">Seller</span><h3 data-i18n="st1_h">Tell us about your property</h3><p data-i18n="st1_p">Fill a short form or call us. You don't need to upload anything to start.</p></li>
-        <li class="team"><span class="who" data-i18n="who_team">Our team</span><h3 data-i18n="st2_h">We check papers and visit the site</h3><p data-i18n="st2_p">Khatiyan, khata-khesra, mutation, LPC and rent receipt are checked before the auction goes live.</p></li>
-        <li><span class="who" data-i18n="who_buyer">Buyer</span><h3 data-i18n="st3_h">Register and bid online</h3><p data-i18n="st3_p">Register with your mobile number, pay the EMD and bid from your phone. If you don't win, your EMD is refunded.</p></li>
-        <li class="team"><span class="who" data-i18n="who_team">Our team</span><h3 data-i18n="st4_h">We prepare the agreement and help with registry</h3><p data-i18n="st4_p">The highest bidder and the seller sign the agreement we prepare. We help you through the registry office too.</p></li>
+        <li><span class="who" data-i18n="who_seller"></span><h3 data-i18n="st1_h"></h3><p data-i18n="st1_p"></p></li>
+        <li class="team"><span class="who" data-i18n="who_team"></span><h3 data-i18n="st2_h"></h3><p data-i18n="st2_p"></p></li>
+        <li><span class="who" data-i18n="who_buyer"></span><h3 data-i18n="st3_h"></h3><p data-i18n="st3_p"></p></li>
+        <li class="team"><span class="who" data-i18n="who_team"></span><h3 data-i18n="st4_h"></h3><p data-i18n="st4_p"></p></li>
       </ol>
     </div>
   </section>
 
   <section class="block" id="reviews">
     <div class="wrap">
-      <h2 data-i18n="rev_title">What sellers and buyers say</h2>
-      <!-- TODO: replace these sample reviews with real ones (with permission) after the first auctions -->
-      <p class="sample-note"><i class="ph-bold ph-info" aria-hidden="true"></i><span data-i18n="rev_sample">Sample reviews for this preview. Real reviews from our first buyers and sellers will replace them.</span></p>
+      <h2 data-i18n="rev_title"></h2>
+      <!-- TODO: replace these sample reviews with real ones (with permission) after the first sales -->
+      <p class="sample-note"><i class="ph-bold ph-info" aria-hidden="true"></i><span data-i18n="rev_sample"></span></p>
       <div class="reviews">
         <figure class="rev rev-main">
           <img class="rev-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Corn_field_Balutola.jpg/1280px-Corn_field_Balutola.jpg" alt="" loading="lazy">
@@ -211,12 +218,12 @@
           <blockquote data-i18n="r1_q"></blockquote>
           <figcaption><span class="avatar" aria-hidden="true">RY</span><span><b data-i18n="r1_n"></b><small data-i18n="r1_r"></small></span></figcaption>
         </figure>
-        <figure class="rev ">
+        <figure class="rev">
           <i class="ph-bold ph-quotes" aria-hidden="true"></i>
           <blockquote data-i18n="r2_q"></blockquote>
           <figcaption><span class="avatar" aria-hidden="true">AK</span><span><b data-i18n="r2_n"></b><small data-i18n="r2_r"></small></span></figcaption>
         </figure>
-        <figure class="rev ">
+        <figure class="rev">
           <i class="ph-bold ph-quotes" aria-hidden="true"></i>
           <blockquote data-i18n="r3_q"></blockquote>
           <figcaption><span class="avatar" aria-hidden="true">IA</span><span><b data-i18n="r3_n"></b><small data-i18n="r3_r"></small></span></figcaption>
@@ -228,7 +235,7 @@
   <section class="block" id="about">
     <div class="wrap mission">
       <div>
-        <h2 data-i18n="mission_title">Why Property Bikri</h2>
+        <h2 data-i18n="mission_title"></h2>
         <p data-i18n="mission_p1"></p>
         <p data-i18n="mission_p2"></p>
       </div>
@@ -246,7 +253,7 @@
   <section class="block how" id="faq">
     <div class="wrap faq-grid">
       <div>
-        <h2 data-i18n="faq_title">Common questions</h2>
+        <h2 data-i18n="faq_title"></h2>
         <p class="lede" data-i18n="faq_sub"></p>
         <a class="phone-inline" href="tel:+910000000000">+91 00000 00000</a>
       </div>
@@ -257,14 +264,14 @@
   <section class="alerts" id="alerts">
     <div class="wrap alerts-grid">
       <div>
-        <h2><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i><span data-i18n="alert_title">Get new auctions on WhatsApp</span></h2>
+        <h2><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i><span data-i18n="alert_title"></span></h2>
         <p data-i18n="alert_sub"></p>
       </div>
       <div class="alert-card">
         <form id="alertForm" novalidate>
-          <label><span data-i18n="s_district">District</span><select id="alertDistrict" required></select></label>
-          <label><span data-i18n="f_mobile">Mobile number</span><input id="alertMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel-national"></label>
-          <button class="btn btn-green" type="submit" data-i18n="alert_btn">Send me alerts</button>
+          <label><span data-i18n="s_location"></span><select id="alertDistrict" required></select></label>
+          <label><span data-i18n="f_mobile"></span><input id="alertMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel-national"></label>
+          <button class="btn btn-green" type="submit" data-i18n="alert_btn"></button>
         </form>
         <p class="done" id="alertDone" hidden></p>
       </div>
@@ -276,41 +283,40 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <h2 data-i18n="help_title">Need help? Call us</h2>
+        <h2 data-i18n="help_title"></h2>
         <!-- placeholder: replace with the real helpline -->
         <a class="phone" href="tel:+910000000000">+91 00000 00000</a>
-        <p data-i18n="help_hours">Monday to Saturday, 10 am to 6 pm. We serve Bihar only for now.</p>
+        <p data-i18n="help_hours"></p>
       </div>
       <ul>
-        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_about">About us</a></li>
-        <li><a href="#faq" data-i18n="l_faq">FAQ</a></li>
-        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_terms">Terms</a></li>
-        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_privacy">Privacy</a></li>
-        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_grievance">Complaints</a></li>
+        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_about"></a></li>
+        <li><a href="#faq" data-i18n="l_faq"></a></li>
+        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_terms"></a></li>
+        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_privacy"></a></li>
+        <li><a aria-disabled="true" title="Page coming soon" data-i18n="l_grievance"></a></li>
       </ul>
     </div>
     <p class="copy">© 2026 Property Bikri</p>
-    <p class="credits"><span data-i18n="photos">Photos</span>: Suyash.dwivedi, Fj2304, Surajkumar9931, Ansh Mishra (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>); Shruti Singh, Joe, Abhijeet Gaikwad, Manoj V (<a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash</a>). Map data © OpenStreetMap contributors.</p>
+    <p class="credits"><span data-i18n="photos"></span>: Suyash.dwivedi, Fj2304, Surajkumar9931, Ansh Mishra (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>); Shruti Singh, Joe, Abhijeet Gaikwad, Manoj V (<a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash</a>). Map data © OpenStreetMap contributors. Satellite imagery © Esri, Maxar, Earthstar Geographics.</p>
   </div>
 </footer>
 
-
-<!-- Login / register -->
+<!-- Login (buyer or admin) -->
 <dialog id="auth" aria-labelledby="aTitle">
   <div class="dlg">
     <div class="dlg-head">
-      <div><h2 id="aTitle" data-i18n="a_title">Login or register</h2><p data-i18n="a_sub">Use your mobile number. No password needed.</p></div>
+      <div><h2 id="aTitle"></h2><p id="aSub"></p></div>
       <button class="x" type="button" data-close aria-label="Close">×</button>
     </div>
     <form id="authForm" novalidate>
-      <label><span data-i18n="f_mobile">Mobile number</span>
+      <label><span data-i18n="f_mobile"></span>
         <input id="aMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel-national"></label>
-      <label id="otpWrap" hidden><span data-i18n="f_otp">Enter the 4-digit OTP</span>
+      <label id="otpWrap" hidden><span data-i18n="f_otp"></span>
         <input id="aOtp" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="one-time-code"></label>
-      <p class="note" id="otpNote" hidden data-i18n="otp_demo">Demo: any 4 digits will work.</p>
-      <button class="btn btn-green" type="submit" id="authBtn" data-i18n="send_otp">Send OTP</button>
+      <p class="note" id="otpNote" hidden data-i18n="otp_demo"></p>
+      <button class="btn btn-green" type="submit" id="authBtn"></button>
     </form>
-    <p class="done" id="authDone" hidden data-i18n="auth_done">You're logged in. You can now join auctions.</p>
+    <p class="done" id="authDone" hidden></p>
   </div>
 </dialog>
 
@@ -318,42 +324,107 @@
 <dialog id="sell" aria-labelledby="sTitle">
   <div class="dlg">
     <div class="dlg-head">
-      <div><h2 id="sTitle" data-i18n="sell_title">Sell your property</h2><p data-i18n="sell_sub">Share a few details. Our verification team will call you to fix a site visit.</p></div>
+      <div><h2 id="sTitle" data-i18n="sell_title"></h2><p data-i18n="sell_sub"></p></div>
       <button class="x" type="button" data-close aria-label="Close">×</button>
     </div>
     <form id="sellForm" novalidate>
-      <label><span data-i18n="f_name">Your name</span><input id="sName" required autocomplete="name"></label>
-      <label><span data-i18n="f_mobile">Mobile number</span>
+      <label><span data-i18n="f_name"></span><input id="sName" required autocomplete="name"></label>
+      <label><span data-i18n="f_mobile"></span>
         <input id="sMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel-national"></label>
-      <label><span data-i18n="s_district">District</span><select id="sellDistrict" required></select></label>
-      <label><span data-i18n="s_type">Property type</span><select id="sellType" required></select></label>
-      <button class="btn btn-haldi" type="submit" data-i18n="sell_btn">Request a call</button>
+      <label><span data-i18n="s_location"></span><select id="sellDistrict" required></select></label>
+      <label><span data-i18n="s_type"></span><select id="sellType" required></select></label>
+      <button class="btn btn-haldi" type="submit" data-i18n="sell_btn"></button>
     </form>
     <p class="done" id="sellDone" hidden></p>
   </div>
 </dialog>
 
+<!-- Open: photo with GPS stamp, details and contact -->
+<dialog id="qv" aria-labelledby="qvTitle">
+  <div class="dlg qv">
+    <button class="x qv-x" type="button" data-close aria-label="Close">×</button>
+    <figure class="g-slide qv-photo" id="qvPhoto"></figure>
+    <p class="photo-note" data-i18n="photo_note"></p>
+    <div class="dlg-head"><div><h2 id="qvTitle"></h2><p id="qvSub"></p></div></div>
+    <dl class="facts" id="qvFacts"></dl>
+    <div class="qv-acts" id="qvActs"></div>
+  </div>
+</dialog>
+
+<!-- Documents: 4-page watermarked PDF -->
+<dialog id="docs" class="viewer" aria-labelledby="pdfName">
+  <div class="v-bar">
+    <i class="ph-bold ph-file-pdf v-icon" aria-hidden="true"></i>
+    <div class="v-file"><b id="pdfName"></b><span id="pdfMeta"></span></div>
+    <div class="v-acts">
+      <button class="btn btn-line" type="button" id="shareBtn" disabled><i class="ph-bold ph-share-network" aria-hidden="true"></i><span data-i18n="share"></span></button>
+      <button class="btn btn-green" type="button" id="dlBtn" disabled><i class="ph-bold ph-download-simple" aria-hidden="true"></i><span data-i18n="dl_pdf"></span></button>
+    </div>
+    <button class="x v-x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <p class="v-status" id="pdfStatus" role="status"></p>
+  <div class="v-pages" id="pdfPages"></div>
+</dialog>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="shared.js"></script>
 <script>
-// Clicks (homepage only; shared.js handles login, dialogs, menu and property links)
+// placeholder: business WhatsApp number for enquiries; replace with the real one.
+const WA = '910000000000';
+const BIHAR = ['Bihar', 'बिहार'];
+const state = { type:'all', district:'all' };
+const byId = id => DATA.find(x => x.id === id);
+const fullPlace = p => `${p.place[li()]}, ${BIHAR[li()]} ${p.pin}`;
+const gpsUrl = p => `https://www.google.com/maps?q=${p.lat},${p.lng}`;
+const listingUrl = p => location.origin + location.pathname + '#' + p.id;
+const enquiryUrl = p => `https://wa.me/${WA}?text=` + encodeURIComponent(t('enq_msg', {
+  id: p.id, title: p.title[li()], area: p.area[li()], place: fullPlace(p), rate: rate(p), unit: t('u_' + p.unit),
+  total: money(p.price), disc: p.discount, who: t('role_' + p.role), owner: p.owner[li()], url: listingUrl(p)
+}));
+
+// ---- Clicks
 document.addEventListener('click', e => {
   const el = e.target.closest('button, a');
-  if (!el) return;
-  if (el.dataset.open === 'sell') openSell();
-  if (el.dataset.type) {
-    state.type = el.dataset.type; $('#sType').value = state.type; renderChips(); renderTable(); renderMap(true);
-    if (el.classList.contains('type-tile')) $('#auctions').scrollIntoView();
-  }
-  if (el.id === 'clearBtn') {
-    Object.assign(state, {type:'all', district:'all', budget:'any'});
-    $('#sDistrict').value = 'all'; $('#sType').value = 'all'; $('#sBudget').value = 'any';
-    renderChips(); renderTable(); renderMap(true);
-  }
+  if (!e.target.closest('.dd')) closeTypes();
+  if (!el) { if (e.target.tagName === 'DIALOG') e.target.close(); return; } // click on backdrop
+  const open = el.dataset.open;
+  if (open === 'auth') openAuth();
+  if (open === 'admin') openAuth('admin');
+  if (open === 'sell') openSell();
+  if (el.hasAttribute('data-close')) el.closest('dialog').close();
+  if (el.dataset.id) openQuick(el.dataset.id);
+  if (el.dataset.docs) openDocs(el.dataset.docs);
+  if (el.dataset.type) setType(el.dataset.type);
+  if (el.id === 'clearBtn') { Object.assign(state, {type:'all', district:'all'}); $('#sDistrict').value = 'all'; $('#sType').value = 'all'; refresh(); }
+  if (el.id === 'typesBtn') toggleTypes();
+  if (el.closest('#mainNav') && el.id !== 'typesBtn') closeMenu();
 });
 
-const state = { type:'all', district:'all', budget:'any' };
+// ---- Header: phone menu and property types dropdown
+$('#menuBtn').addEventListener('click', () => {
+  const open = $('#mainNav').classList.toggle('open');
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+});
+function closeMenu(){ $('#mainNav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
+function toggleTypes(){
+  const open = $('#typesMenu').hidden;
+  $('#typesMenu').hidden = !open; $('#typesBtn').setAttribute('aria-expanded', String(open));
+}
+function closeTypes(){ $('#typesMenu').hidden = true; $('#typesBtn').setAttribute('aria-expanded', 'false'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTypes(); });
+function renderTypes(){
+  $('#typesMenu').innerHTML = ['all', ...TYPES].map(k => {
+    const n = k === 'all' ? DATA.length : DATA.filter(p => p.type === k).length;
+    return `<li><button type="button" data-type="${k}" aria-current="${state.type === k}">${esc(t('t_' + k))}<small>${n}</small></button></li>`;
+  }).join('');
+}
+function setType(k){
+  state.type = k; $('#sType').value = k; closeTypes();
+  refresh();
+  $('#listings').scrollIntoView();
+}
 
+// ---- Selects
 function fillSelect(sel, first, entries){
   const keep = sel.value;
   sel.innerHTML = (first ? `<option value="${first[0]}">${esc(first[1])}</option>` : '') +
@@ -365,123 +436,316 @@ function fillSelects(){
   const types = TYPES.map(k => [k, t('t_' + k)]);
   fillSelect($('#sDistrict'), ['all', t('s_all_bihar')], districts);
   fillSelect($('#sType'), ['all', t('s_any_type')], types);
-  fillSelect($('#sBudget'), null, Object.keys(BUDGETS).map(k => [k, t(k === 'any' ? 'b_any' : 'b_' + k)]));
   fillSelect($('#sellDistrict'), ['', t('s_choose')], districts);
   fillSelect($('#sellType'), ['', t('s_choose')], types);
   fillSelect($('#alertDistrict'), ['', t('s_choose')], districts);
 }
 
-const TILE_IMG = {residential:'plot', commercial:'shop', agricultural:'farm', industrial:'godown', other:'pond'};
-function renderTiles(){
-  $('#typeTiles').innerHTML = TYPES.map(k => {
-    const n = DATA.filter(p => p.type === k).length;
-    return `<button type="button" class="type-tile" data-type="${k}" aria-pressed="${state.type === k}"><img src="${IMG[TILE_IMG[k]]}" alt="" loading="lazy">
-      <span><b>${esc(t('t_' + k))}</b><small>${esc(n === 1 ? t('count_one') : t('count_many', {n}))}</small></span></button>`;
-  }).join('');
-}
-function renderChips(){
-  renderTiles();
-  $('#chips').innerHTML = ['all', ...TYPES].map(k =>
-    `<button type="button" class="chip" data-type="${k}" aria-pressed="${state.type === k}">${esc(t('t_' + k))}</button>`).join('');
-}
-
-function getList(){
-  const [lo, hi] = BUDGETS[state.budget];
-  return DATA
-    .filter(p => (state.type === 'all' || p.type === state.type) && (state.district === 'all' || p.district === state.district) && p.price >= lo && p.price < hi)
-    .sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0) || a.at - b.at);
-}
+// ---- Listings table
+const getList = () => DATA.filter(p => (state.type === 'all' || p.type === state.type) && (state.district === 'all' || p.district === state.district));
 function renderTable(){
   const list = getList();
-
   $('#count').textContent = list.length === 1 ? t('count_one') : t('count_many', {n: list.length});
   if (!list.length){
-    $('#rows').innerHTML = `<tr><td colspan="6" class="empty">${esc(t('empty'))}<br><button type="button" class="btn btn-line" id="clearBtn">${esc(t('clear'))}</button></td></tr>`;
+    $('#rows').innerHTML = `<tr><td colspan="9" class="empty">${esc(t('empty'))}<br><button type="button" class="btn btn-line" id="clearBtn">${esc(t('clear'))}</button></td></tr>`;
     return;
   }
-  const tick = '<i class="ph-bold ph-check" aria-hidden="true"></i>';
   $('#rows').innerHTML = list.map(p => `
-    <tr class="${p.live ? 'live' : ''}">
-      <td class="id" data-label="${esc(t('th_id'))}">${p.id}</td>
-      <td class="prop" data-label="${esc(t('th_property'))}">
-        <div class="prop-cell"><img class="thumb" src="${IMG[p.img]}" alt="" loading="lazy" width="72" height="54">
-          <div><div class="p-title">${esc(p.title[li()])}, ${esc(p.area[li()])} <i class="ph-bold ph-seal-check v-seal" role="img" aria-label="${esc(t('verified_label'))}" title="${esc(t('verified_label'))}"></i></div>
-          <div class="vchips"><span class="ok">${tick}${esc(t('checked'))}</span><span class="vchip"><i class="ph-bold ph-map-pin-line" aria-hidden="true"></i>${esc(t('visited', {date: visitDate(p)}))}</span></div></div></div>
-      </td>
-      <td class="loc" data-label="${esc(t('th_location'))}"><span class="m-id">${p.id}, </span>${esc(p.place[li()])}</td>
-      <td class="price" data-label="${esc(t('th_price'))}"><small>${esc(t(p.live ? 'p_current' : 'p_start'))}</small><strong data-price="${p.id}">${money(p.price)}</strong><small class="emd">${esc(t('emd_short', {amt: money(emdOf(p))}))}</small></td>
-      <td class="when-cell" data-label="${esc(t('th_when'))}">
-        ${p.live ? `<span class="live-badge">${esc(t('live'))}</span><br><span class="when when-live"><span class="ends-label">${esc(t('ends_in'))} </span><span data-at="${p.at}" data-live="1">${timeLeft(p.at - Date.now(), true)}</span></span>`
-                 : `<span class="when" data-at="${p.at}">${timeLeft(p.at - Date.now(), false)}</span><small class="when-date">${esc(shortDate(p.at))}</small>`}
-      </td>
+    <tr>
+      <td class="id">${p.id}</td>
+      <td class="prop"><span class="m-id">${p.id}</span><b>${esc(p.title[li()])} <i class="ph-bold ph-seal-check v-seal" role="img" aria-label="${esc(t('verified_label'))}" title="${esc(t('verified_label'))}"></i></b><span>${esc(p.area[li()])}</span></td>
+      <td class="loc"><i class="ph-bold ph-map-pin-line" aria-hidden="true"></i><span>${esc(fullPlace(p))}</span></td>
+      <td class="owner"><b>${esc(p.owner[li()])}</b><small class="role role-${p.role}">${esc(t('role_' + p.role))}</small></td>
+      <td class="gps"><a class="gps-link" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a></td>
+      <td class="docs-c"><button type="button" class="btn btn-line btn-sm" data-docs="${p.id}"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>${esc(t('docs_btn'))}</button></td>
+      <td class="price"><strong>${rate(p)}</strong><small>${esc(t('u_' + p.unit))}</small><small class="tot">${esc(t('total', {amt: money(p.price)}))}</small></td>
+      <td class="disc"><span class="disc-badge" title="${esc(t('below_market', {n: p.discount}))}"><i class="ph-bold ph-tag" aria-hidden="true"></i>${p.discount}%<span class="sr-only">, ${esc(t('below_market', {n: p.discount}))}</span></span></td>
       <td class="act">
-        <button type="button" class="btn ${p.live ? 'btn-red' : 'btn-line'}" data-id="${p.id}">${esc(t(p.live ? 'btn_bid' : 'btn_view'))}</button>
+        <button type="button" class="btn btn-open" data-id="${p.id}">${esc(t('open'))}</button>
+        <a class="btn btn-wa" href="${enquiryUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i>${esc(t('enquire'))}</a>
       </td>
     </tr>`).join('');
 }
+function refresh(){ renderTypes(); renderTable(); renderMap(true); }
 
+$('#search').addEventListener('submit', e => {
+  e.preventDefault();
+  Object.assign(state, {district: $('#sDistrict').value, type: $('#sType').value});
+  refresh();
+  $('#listings').scrollIntoView();
+});
+
+// ---- Open: photo with GPS stamp (always English, as it is part of the photo)
+// shortcut: position and time are made up from the listing; real photos carry them from the team's camera app.
+const jitter = n => (n * 9301 + 49297) % 233280 / 233280 * 0.0003;
+function tileFor(lat, lng, z){
+  const n = 2 ** z, r = lat * Math.PI / 180;
+  const xf = (lng + 180) / 360 * n, yf = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
+  return {z, x: Math.floor(xf), y: Math.floor(yf), px: (xf % 1) * 256, py: (yf % 1) * 256};
+}
+function geoStamp(p){
+  const lat = p.lat + jitter(p.khesra), lng = p.lng + jitter(p.khata * 7), tl = tileFor(lat, lng, 17);
+  const d = new Date(start - p.visited * D * 1000); d.setHours(11, 8, 0, 0);
+  const pad = n => String(n).padStart(2, '0');
+  const when = `${d.toLocaleDateString('en-IN', {weekday:'long'})}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${d.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'})} GMT +05:30`;
+  return `<img src="${IMG[p.img]}" alt="${esc(p.title[li()])}">
+    <span class="wm" aria-hidden="true">Property Bikri</span>
+    <figcaption class="geo"><span class="geo-app"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 3"/><path d="M20 4v20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 5h10l-3 4 3 4H20z" fill="#E8A317"/></svg>Property Bikri</span>
+      <span class="geo-map" data-px="${tl.px.toFixed(1)}" data-py="${tl.py.toFixed(1)}"><img src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${tl.z}/${tl.y}/${tl.x}" alt=""><b></b></span>
+      <span class="geo-txt"><b>${esc(p.place[0].split(', ').pop())}, Bihar, India</b><span>${esc(p.place[0])}, Bihar ${p.pin}, India</span>
+      <span>Lat ${lat.toFixed(6)}° Long ${lng.toFixed(6)}°</span><span>${esc(when)}</span></span></figcaption>`;
+}
+function openQuick(id){
+  const p = byId(id);
+  if (!p) return;
+  $('#qvPhoto').innerHTML = geoStamp(p);
+  const m = $('#qvPhoto .geo-map');
+  m.style.setProperty('--px', m.dataset.px); m.style.setProperty('--py', m.dataset.py);
+  $('#qvTitle').textContent = `${p.title[li()]}, ${p.area[li()]}`;
+  $('#qvSub').textContent = `${p.id}, ${fullPlace(p)}`;
+  const facts = [
+    [t('th_price'), `${rate(p)} ${t('u_' + p.unit)}`], [t('total', {amt: ''}).trim(), money(p.price)],
+    [t('th_discount'), t('below_market', {n: p.discount})], [t('role_' + p.role), p.owner[li()]],
+    [t('f_khata'), p.khata], [t('f_khesra'), p.khesra]
+  ];
+  $('#qvFacts').innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('#qvActs').innerHTML = `
+    <a class="btn btn-wa" href="${enquiryUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"></i>${esc(t('enquire'))}</a>
+    <button type="button" class="btn btn-line" data-docs="${p.id}"><i class="ph-bold ph-file-pdf" aria-hidden="true"></i>${esc(t('docs_btn'))}</button>
+    <a class="btn btn-line" href="${gpsUrl(p)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin" aria-hidden="true"></i>${esc(t('view_gps'))}</a>
+    <a class="btn btn-line" href="tel:+910000000000"><i class="ph-bold ph-phone" aria-hidden="true"></i>${esc(t('call_us'))}</a>`;
+  history.replaceState(null, '', '#' + p.id);
+  if (!$('#qv').open) $('#qv').showModal();
+}
+$('#qv').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+
+// ---- Documents: four watermarked pages, shown here and saved as one PDF
+const PAGES = [
+  {k:'report', h:'doc_report', p:'doc_report_p'},
+  {k:'khatiyan', h:'d1_h', p:'d1_p'},
+  {k:'lpc', h:'d4_h', p:'d4_p'},
+  {k:'naksha', h:'doc_map', p:'doc_map_p'}
+];
+let pdf = null, docToken = 0, jsPdfLoading = null;
+const loadJsPdf = () => jsPdfLoading ??= new Promise((ok, fail) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload = ok; s.onerror = () => { jsPdfLoading = null; fail(); };
+  document.head.append(s);
+});
+async function openDocs(id){
+  const p = byId(id), token = ++docToken;
+  if (!p) return;
+  pdf = null;
+  const name = `Property-Bikri-${p.id}.pdf`;
+  $('#pdfName').textContent = name;
+  $('#pdfMeta').textContent = `${p.title[li()]}, ${p.place[li()]}. ${t('pdf_pages', {n: PAGES.length})}`;
+  $('#shareBtn').disabled = $('#dlBtn').disabled = true;
+  $('#pdfStatus').textContent = t('pdf_loading');
+  $('#pdfPages').innerHTML = PAGES.map(() => '<div class="v-page v-skel"></div>').join('') + `<p class="v-note">${esc(t('doc_note'))}</p>`;
+  if (!$('#docs').open) $('#docs').showModal();
+  const urls = [];
+  for (let i = 0; i < PAGES.length; i++) {
+    const url = (await drawDoc(p, PAGES[i], i + 1, PAGES.length)).toDataURL('image/jpeg', 0.85);
+    if (token !== docToken) return; // another property was opened meanwhile
+    urls.push(url);
+    const img = new Image();
+    img.className = 'v-page'; img.src = url; img.alt = `${t('page_of', {n: i + 1, total: PAGES.length})}: ${t(PAGES[i].h)}`;
+    $('#pdfPages').children[i].replaceWith(img);
+  }
+  try {
+    await loadJsPdf();
+    const doc = new window.jspdf.jsPDF({unit:'pt', format:'a4', compress:true});
+    urls.forEach((u, i) => { if (i) doc.addPage(); doc.addImage(u, 'JPEG', 0, 0, 595.28, 841.89); });
+    if (token !== docToken) return;
+    pdf = {p, name, blob: doc.output('blob')};
+    $('#shareBtn').disabled = $('#dlBtn').disabled = false;
+    $('#pdfStatus').textContent = '';
+  } catch {
+    if (token === docToken) $('#pdfStatus').textContent = t('pdf_fail');
+  }
+}
+$('#dlBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(pdf.blob); a.download = pdf.name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+// Share the PDF file where the phone supports it (Android, iPhone); otherwise share the listing link on WhatsApp.
+$('#shareBtn').onclick = async () => {
+  const text = t('share_text', {id: pdf.p.id, url: listingUrl(pdf.p)});
+  const file = new File([pdf.blob], pdf.name, {type: 'application/pdf'});
+  if (navigator.canShare?.({files: [file]})) {
+    try { await navigator.share({files: [file], title: pdf.name, text}); } catch {}
+    return;
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+};
+
+// Draws one A4 page with the watermark burned in.
+// shortcut: sample pages drawn in the browser; real copies should be scans watermarked on the server so the mark can't be skipped.
+async function drawDoc(p, d, n, total){
+  try { await Promise.all(['800 40px "Baloo 2"', '400 20px Mukta', '700 20px Mukta'].map(f => document.fonts.load(f))); } catch {}
+  const W = 900, PH = 1273, S = 1.5, M = 56;
+  const c = document.createElement('canvas'); c.width = W * S; c.height = PH * S;
+  const x = c.getContext('2d'); x.scale(S, S);
+  const ink = '#1B2A21', muted = '#5A6B60', green = '#1F5A3D', red = '#C8312B';
+  const font = (w, size, display) => x.font = `${w} ${size}px ${display ? '"Baloo 2"' : 'Mukta'}, sans-serif`;
+  const tick = (cx, cy, r) => {
+    x.fillStyle = green; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = 3; x.lineCap = x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(cx - r * .45, cy); x.lineTo(cx - r * .1, cy + r * .35); x.lineTo(cx + r * .45, cy - r * .3); x.stroke();
+  };
+  const checked = visitDate(p), tw = W - 2 * M;
+
+  x.fillStyle = '#FFFDF6'; x.fillRect(0, 0, W, PH);
+  x.fillStyle = green; x.fillRect(0, 0, W, 104);
+  x.fillStyle = '#E8A317'; x.fillRect(0, 104, W, 6);
+  x.fillStyle = '#fff'; font(800, 40, true); x.fillText('Property Bikri', M, 62);
+  font(500, 20); x.fillText(t('tagline'), M, 88);
+  x.textAlign = 'right'; font(700, 24); x.fillText(p.id, W - M, 58);
+  font(400, 18); x.fillText(t('doc_copy'), W - M, 86); x.textAlign = 'left';
+
+  x.fillStyle = ink; font(800, 38, true); x.fillText(t(d.h), M, 172, tw - 160);
+  x.fillStyle = muted; font(400, 22); x.fillText(t(d.p), M, 204, tw - 160);
+
+  const rows = [[t('f_district'), DISTRICTS[p.district][li()]], [t('f_thana'), p.thana], [t('f_mauza'), p.place[li()].split(',')[0]],
+    [t('f_khata'), p.khata], [t('f_khesra'), p.khesra], [t('f_area'), p.area[li()]], [t('doc_seller'), `${p.owner[li()]} (${t('role_' + p.role)})`]];
+  const top = 236, rh = 46;
+  rows.forEach(([k, v], i) => {
+    const ry = top + i * rh;
+    if (i % 2 === 0) { x.fillStyle = '#F0F4EE'; x.fillRect(M, ry, tw, rh); }
+    x.fillStyle = muted; font(500, 20); x.fillText(k, M + 16, ry + 30, 230);
+    x.fillStyle = ink; font(700, 22); x.fillText(String(v), M + 276, ry + 30, tw - 290);
+  });
+  x.strokeStyle = '#D9DED5'; x.lineWidth = 1.5; x.strokeRect(M, top, tw, rh * rows.length);
+  x.beginPath(); x.moveTo(M + 260, top); x.lineTo(M + 260, top + rh * rows.length); x.stroke();
+
+  let y = top + rh * rows.length + 56;
+  if (d.k === 'report') {
+    x.fillStyle = ink; font(800, 26, true); x.fillText(t('papers_title'), M, y);
+    y += 22;
+    for (let i = 1; i <= 8; i++) {
+      tick(M + 14, y + 22, 13);
+      x.fillStyle = ink; font(700, 22); x.fillText(t(`d${i}_h`), M + 42, y + 22, tw - 60);
+      x.fillStyle = muted; font(400, 19); x.fillText(t(`d${i}_p`), M + 42, y + 46, tw - 60);
+      y += 60;
+    }
+  } else if (d.k === 'naksha') {
+    const bx = M, by = y - 20, bw = tw, bh = 440, road = 56, cw = bw / 3, ch = (bh - road) / 2;
+    x.fillStyle = '#F4F1E4'; x.fillRect(bx, by, bw, bh);
+    x.fillStyle = '#D9D6CC'; x.fillRect(bx, by + bh - road, bw, road);
+    x.fillStyle = muted; font(700, 20); x.textAlign = 'center'; x.fillText(t('doc_road'), bx + bw / 2, by + bh - 20);
+    x.strokeStyle = '#9AA59C'; x.lineWidth = 1.5;
+    [p.khesra - 3, p.khesra - 2, p.khesra - 1, p.khesra + 1, null, p.khesra + 2].forEach((k, i) => {
+      const cx = bx + (i % 3) * cw, cy = by + Math.floor(i / 3) * ch;
+      x.strokeRect(cx, cy, cw, ch);
+      if (k) { x.fillStyle = muted; font(500, 20); x.fillText(String(k), cx + cw / 2, cy + ch / 2 + 7); }
+    });
+    const pts = [[bx + cw + 10, by + ch + 12], [bx + 2 * cw - 6, by + ch + 4], [bx + 2 * cw - 12, by + 2 * ch - 6], [bx + cw + 4, by + 2 * ch - 6]];
+    x.beginPath(); pts.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.closePath();
+    x.fillStyle = 'rgba(232,163,23,.38)'; x.fill(); x.strokeStyle = green; x.lineWidth = 3.5; x.stroke();
+    x.fillStyle = ink; font(800, 24, true); x.fillText(t('doc_plot'), bx + 1.5 * cw, by + 1.5 * ch - 8);
+    font(600, 19); x.fillText(`${t('f_khesra')} ${p.khesra}, ${p.area[li()]}`, bx + 1.5 * cw, by + 1.5 * ch + 22, cw - 20);
+    const nx = bx + bw - 34, ny = by + 26;
+    x.fillStyle = ink; x.beginPath(); x.moveTo(nx, ny - 14); x.lineTo(nx + 10, ny + 14); x.lineTo(nx, ny + 7); x.lineTo(nx - 10, ny + 14); x.closePath(); x.fill();
+    font(700, 18); x.fillText(t('doc_north'), nx, ny + 38);
+    x.textAlign = 'left';
+    x.fillStyle = muted; font(400, 20); x.fillText(t('doc_checked', {date: checked}), M, by + bh + 44, tw);
+  } else {
+    tick(M + 14, y - 8, 14);
+    x.fillStyle = ink; font(700, 24); x.fillText(`${t('doc_status')}: ${t('doc_ok')}`, M + 42, y, tw - 60);
+    x.fillStyle = muted; font(400, 20); x.fillText(t('doc_checked', {date: checked}), M + 42, y + 32, tw - 60);
+    const by = y + 64, bh = 400;
+    x.strokeStyle = '#B9C2B5'; x.lineWidth = 1;
+    for (let ly = by + 40; ly < by + bh; ly += 40) { x.beginPath(); x.moveTo(M + 20, ly); x.lineTo(W - M - 20, ly); x.stroke(); }
+    x.setLineDash([10, 8]); x.lineWidth = 2; x.strokeRect(M, by, tw, bh); x.setLineDash([]);
+    x.fillStyle = '#FFFDF6'; x.fillRect(W / 2 - 230, by + bh / 2 - 30, 460, 52);
+    x.fillStyle = muted; font(600, 22); x.textAlign = 'center'; x.fillText(t('doc_scan'), W / 2, by + bh / 2 + 4, 440); x.textAlign = 'left';
+  }
+
+  // Round "verified" stamp beside the title
+  x.save(); x.translate(W - M - 70, 176); x.rotate(-0.22);
+  x.strokeStyle = 'rgba(200,49,43,.85)'; x.fillStyle = 'rgba(200,49,43,.9)';
+  x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 64, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 1.5; x.beginPath(); x.arc(0, 0, 55, 0, Math.PI * 2); x.stroke();
+  x.textAlign = 'center'; font(700, 14); x.fillText('Property Bikri', 0, -20);
+  font(800, 24, true); x.fillText(t('stamp_mid'), 0, 10, 96);
+  font(600, 14); x.fillText(checked, 0, 32);
+  x.restore();
+
+  // Tiled watermark over everything, so it can't be cropped out
+  x.save(); x.globalAlpha = .08; x.fillStyle = green; font(800, 40, true);
+  x.translate(W / 2, PH / 2); x.rotate(-Math.PI / 6);
+  for (let wy = -PH, row = 0; wy < PH; wy += 140, row++)
+    for (let wx = -W * 1.2 + (row % 2) * 220; wx < W * 1.2; wx += 440) x.fillText(`Property Bikri  ${p.id}`, wx, wy);
+  x.restore();
+
+  // Footer: when it was made (and by whom, if logged in), plus page number
+  const now = new Date().toLocaleString(loc(), {day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
+  let mob = '';
+  try { mob = loggedIn ? sessionStorage.getItem('pb-mob') || '' : ''; } catch {}
+  x.fillStyle = '#F0F4EE'; x.fillRect(0, PH - 104, W, 104);
+  x.fillStyle = red; font(700, 19); x.fillText(t('doc_sample'), M, PH - 62, tw - 140);
+  x.fillStyle = ink; font(500, 18); x.fillText(t('doc_wm', {id: p.id, date: now, who: mob ? t('doc_mob', {mob}) : ''}), M, PH - 32, tw - 140);
+  x.textAlign = 'right'; font(700, 18); x.fillText(t('page_of', {n, total}), W - M, PH - 32); x.textAlign = 'left';
+  return c;
+}
+
+// ---- Hero carousel
+function initHero(){
+  const track = $('#heroTrack'), slides = [...track.children], count = slides.length;
+  let current = 0, paused = false;
+  const go = i => track.scrollTo({left: ((i + count) % count) * track.clientWidth, behavior: 'smooth'});
+  const show = i => {
+    current = i;
+    $('#hDots').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
+    slides.forEach((s, j) => s.toggleAttribute('inert', j !== i));
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(slides.indexOf(e.target)); }), {root: track, threshold: 0.6});
+  slides.forEach(s => io.observe(s));
+  $('#hPrev').onclick = () => go(current - 1);
+  $('#hNext').onclick = () => go(current + 1);
+  $('#hDots').onclick = e => { const b = e.target.closest('[data-slide]'); if (b) go(+b.dataset.slide); };
+  const hero = $('.hero');
+  ['pointerenter', 'focusin'].forEach(ev => hero.addEventListener(ev, () => paused = true));
+  ['pointerleave', 'focusout'].forEach(ev => hero.addEventListener(ev, () => paused = false));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setInterval(() => { if (!paused && !document.hidden) go(current + 1); }, 6000);
+  window.renderDots = () => {
+    $('#hDots').innerHTML = slides.map((_, i) => `<button type="button" data-slide="${i}" aria-current="${i === current}"><span class="sr-only">${esc(t('slide_n', {n: i + 1}))}</span></button>`).join('');
+  };
+  renderDots(); show(0);
+}
+
+// ---- Forms
 function openSell(){
   $('#sellForm').reset(); clearErrors($('#sellForm')); $('#sellForm').hidden = false; $('#sellDone').hidden = true;
   $('#sell').showModal();
 }
-
 $('#sellForm').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('#sName'), m = $('#sMobile'), d = $('#sellDistrict'), ty = $('#sellType');
   if (!check(n, n.value.trim().length > 1, 'err_name') || !check(m, validMobile(m.value), 'err_mobile') ||
       !check(d, !!d.value, 'err_select') || !check(ty, !!ty.value, 'err_select')) return;
+  // shortcut: nothing is sent; the backend should create a call request for the verification team.
   $('#sellForm').hidden = true;
-  const done = $('#sellDone');
-  done.textContent = t('sell_done', {name: n.value.trim(), mobile: m.value});
-  done.hidden = false;
+  $('#sellDone').textContent = t('sell_done', {name: n.value.trim(), mobile: m.value});
+  $('#sellDone').hidden = false;
 });
-
 $('#alertForm').addEventListener('submit', e => {
   e.preventDefault();
   const d = $('#alertDistrict'), m = $('#alertMobile');
   if (!check(d, !!d.value, 'err_select') || !check(m, validMobile(m.value), 'err_mobile')) return;
   // shortcut: nothing is sent; connect to a WhatsApp Business API provider in the backend.
   $('#alertForm').hidden = true;
-  const done = $('#alertDone');
-  done.textContent = t('alert_done', {district: DISTRICTS[d.value][li()], mobile: m.value});
-  done.hidden = false;
+  $('#alertDone').textContent = t('alert_done', {district: DISTRICTS[d.value][li()], mobile: m.value});
+  $('#alertDone').hidden = false;
 });
-
-
-$('#search').addEventListener('submit', e => {
-  e.preventDefault();
-  Object.assign(state, {district: $('#sDistrict').value, type: $('#sType').value, budget: $('#sBudget').value});
-  renderChips(); renderTable(); renderMap(true);
-  $('#auctions').scrollIntoView();
-});
-
-function applyLang(){
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
-  const lb = $('#langBtn');
-  lb.textContent = t('lang_btn'); lb.lang = lang === 'en' ? 'hi' : 'en';
-  document.querySelector('.login').textContent = t(loggedIn ? 'account' : 'login');
-  $('#stampDate').textContent = new Date().toLocaleDateString('en-IN');
-  fillSelects(); renderChips(); renderTable(); renderMap(true);
-  renderFeed();
-  fitRing();
-}
-// Scale the stamp's ring text to fill the circle; letter-spacing would break Devanagari.
-function fitRing(){
-  const r = $('#ringText');
-  r.setAttribute('font-size', 11);
-  const len = r.getComputedTextLength();
-  if (len) r.setAttribute('font-size', Math.min(14, 11 * 322 / len).toFixed(2));
-}
-document.fonts?.ready.then(fitRing);
-
-setInterval(() => {
-  document.querySelectorAll('[data-at]').forEach(el => el.textContent = timeLeft(+el.dataset.at - Date.now(), !!el.dataset.live));
-}, 1000);
 
 // ---- Map (Leaflet + OpenStreetMap tiles)
 // shortcut: public OSM tiles are fine for a prototype; use a tile provider with an API key in production.
-let map, pins, markers = {};
+let map, pins;
 function initMap(){
   if (!window.L) { $('#map').textContent = 'Map could not load. Check your internet connection.'; return; }
   map = L.map('map', {scrollWheelZoom:false}).setView([25.9, 85.8], 7);
@@ -492,34 +756,33 @@ function shortMoney(n){
   const cr = n >= 1e7;
   return '₹' + +(n / (cr ? 1e7 : 1e5)).toFixed(1) + ' ' + t(cr ? 'crore_s' : 'lakh_s');
 }
-const pinIcon = p => L.divIcon({className:'', html:`<span class="pin${p.live ? ' pin-live' : ''}">${shortMoney(p.price)}</span>`, iconSize:null, popupAnchor:[0,-36]});
 function popupHtml(p){
   return `<div class="pop"><img src="${IMG[p.img]}" alt="">
     <strong>${esc(p.title[li()])}, ${esc(p.area[li()])}</strong>
     <span>${p.id}, ${esc(p.place[li()])}</span>
-    <span>${esc(t(p.live ? 'p_current' : 'p_start'))}: ${money(p.price)}</span>
-    <button type="button" class="btn ${p.live ? 'btn-red' : 'btn-line'}" data-id="${p.id}">${esc(t(p.live ? 'btn_bid' : 'btn_view'))}</button></div>`;
+    <span>${rate(p)} ${esc(t('u_' + p.unit))}, ${p.discount}% ${esc(t('th_discount').toLowerCase())}</span>
+    <button type="button" class="btn btn-open" data-id="${p.id}">${esc(t('open'))}</button></div>`;
 }
 function renderMap(fit){
   if (!map) return;
-  pins.clearLayers(); markers = {};
+  pins.clearLayers();
   const list = getList();
   list.forEach(p => {
-    markers[p.id] = L.marker([p.lat, p.lng], {icon: pinIcon(p), title: `${p.id}, ${p.place[li()]}`, zIndexOffset: p.live ? 1000 : 0})
+    L.marker([p.lat, p.lng], {icon: L.divIcon({className:'', html:`<span class="pin">${shortMoney(p.price)}</span>`, iconSize:null, popupAnchor:[0,-36]}), title: `${p.id}, ${p.place[li()]}`})
       .bindPopup(() => popupHtml(p), {minWidth:220, maxWidth:220}).addTo(pins);
   });
   if (fit && list.length) map.fitBounds(list.map(p => [p.lat, p.lng]), {padding:[50, 50], maxZoom:11});
 }
 
 // ---- Recent activity (sample data for the prototype)
-const ICON = {bid:'ph-gavel', verified:'ph-seal-check', sold:'ph-handshake', listed:'ph-map-pin', news:'ph-megaphone'};
+const ICON = {verified:'ph-seal-check', sold:'ph-handshake', listed:'ph-map-pin', price:'ph-tag', news:'ph-megaphone'};
 const ACT = [
-  {kind:'bid', id:'PB-1001', amount:1450000, mins:1},
-  {kind:'bid', id:'PB-1001', amount:1425000, mins:4},
-  {kind:'verified', id:'PB-1030', mins:41},
-  {kind:'news', key:'news_purnia', mins:95},
-  {kind:'sold', id:'PB-0987', place:['Rajgir, Nalanda','राजगीर, नालंदा'], amount:2140000, mins:190},
-  {kind:'listed', id:'PB-1029', mins:320},
+  {kind:'listed', id:'PB-1029', mins:6},
+  {kind:'price', id:'PB-1001', mins:38},
+  {kind:'verified', id:'PB-1030', mins:85},
+  {kind:'news', key:'news_purnia', mins:140},
+  {kind:'sold', id:'PB-0987', place:['Rajgir, Nalanda','राजगीर, नालंदा'], mins:230},
+  {kind:'listed', id:'PB-1028', mins:410},
   {kind:'news', key:'news_dec', mins:1500}
 ].map(a => ({...a, ts: start - a.mins * 60000}));
 function ago(ts){
@@ -529,36 +792,29 @@ function ago(ts){
   const h = Math.floor(m / 60);
   return h < 24 ? t('ago_hr', {n:h}) : t('ago_day');
 }
-function actText(a){
-  if (a.kind === 'news') return t(a.key);
-  const p = DATA.find(x => x.id === a.id);
-  const place = (a.place || p.place)[li()];
-  return t('act_' + a.kind, {id:a.id, place, amt: a.amount ? money(a.amount) : '', title: p ? p.title[li()] : ''});
-}
 function renderFeed(){
-  $('#feed').innerHTML = ACT.slice(0, 7).map(a => {
-    const linked = DATA.some(x => x.id === a.id);
-    const text = esc(actText(a));
-    return `<li class="act act-${a.kind}${Date.now() - a.ts < 2000 ? ' new' : ''}"><i class="ph-bold ${ICON[a.kind]}" aria-hidden="true"></i>
-      <div><p>${linked ? `<button type="button" class="act-link" data-id="${a.id}">${text}</button>` : text}</p><time>${esc(ago(a.ts))}</time></div></li>`;
+  $('#feed').innerHTML = ACT.map(a => {
+    const p = byId(a.id);
+    const text = esc(a.kind === 'news' ? t(a.key) : t('act_' + a.kind, {id: a.id, place: (a.place || p.place)[li()], title: p ? p.title[li()] : '', n: p?.discount}));
+    return `<li class="act act-${a.kind}"><i class="ph-bold ${ICON[a.kind]}" aria-hidden="true"></i>
+      <div><p>${p ? `<button type="button" class="act-link" data-id="${a.id}">${text}</button>` : text}</p><time>${esc(ago(a.ts))}</time></div></li>`;
   }).join('');
 }
 setInterval(renderFeed, 30000);
 
-// shortcut: simulated bids on the live auction; replace with a live feed (WebSocket or SSE) from the backend.
-setInterval(() => {
-  const p = DATA.find(x => x.live);
-  if (!p || p.at <= Date.now()) return;
-  p.price += 25000;
-  ACT.unshift({kind:'bid', id:p.id, amount:p.price, ts:Date.now()});
-  const cell = document.querySelector(`[data-price="${p.id}"]`);
-  if (cell) { cell.textContent = money(p.price); cell.classList.remove('bumped'); void cell.offsetWidth; cell.classList.add('bumped'); }
-  markers[p.id]?.setIcon(pinIcon(p));
-  renderFeed();
-}, 12000);
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  $('#langBtn').textContent = t('lang_btn'); $('#langBtn').lang = lang === 'en' ? 'hi' : 'en';
+  $('#buyerBtn span').textContent = t(loggedIn ? 'account' : 'buyer_login');
+  fillSelects(); refresh(); renderFeed(); renderDots();
+}
 
 initMap();
+initHero();
 applyLang();
+// Shared links like index.html#PB-1024 open that property.
+if (byId(location.hash.slice(1))) openQuick(location.hash.slice(1));
 </script>
 </body>
 </html>
